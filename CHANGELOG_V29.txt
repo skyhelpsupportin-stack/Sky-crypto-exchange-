@@ -1,0 +1,17 @@
+SKY CRYPTO EXCHANGE — V29
+Frontend operations workspace update
+
+Changes:
+- Reworked the Deposit / Withdraw page into a clear customer workflow.
+- Added asset, network, destination address and amount fields for withdrawal request preparation.
+- Added client-side input validation and signed-in session check.
+- Added a guarded call to the server-side create_withdrawal_request RPC.
+- The UI explicitly reports that the withdrawal service is not activated when the RPC/backend is absent.
+- No client-side private keys, signing, blockchain broadcasting, fabricated balances or fake transaction hashes.
+- Deposit address generation remains unavailable until wallet infrastructure and monitoring are deployed.
+
+Important:
+- This is not a live withdrawal or deposit service.
+- No SQL migrations were run in this version.
+- The create_withdrawal_request RPC is intentionally not created here; final database migrations will be applied together after the full website frontend is complete.
+- Real withdrawals require server-side risk controls, balance reservation/ledger posting, 2FA, address screening, signing infrastructure, RPC/broadcast provider, monitoring and legal/compliance approval.

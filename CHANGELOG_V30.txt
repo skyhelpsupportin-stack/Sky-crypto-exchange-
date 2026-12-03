@@ -1,0 +1,16 @@
+SKY CRYPTO EXCHANGE — V30
+Customer Security Center frontend update
+
+Implemented:
+- Security Center now reads current Supabase Auth session and email verification state.
+- Customer can change their password through Supabase Auth updateUser.
+- Customer can sign out the current browser session.
+- Customer can request global sign-out across sessions.
+- Clear status labels distinguish available Supabase Auth controls from advanced controls not configured.
+
+Not implemented:
+- TOTP authenticator enrollment/verification.
+- Login alert delivery, device/session inventory, withdrawal allowlist.
+- Real wallet operations, deposits, withdrawals, or trading.
+
+No SQL was run or added in V30. No private keys or service-role credentials are used in browser code.

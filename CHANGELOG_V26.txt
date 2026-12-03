@@ -1,0 +1,11 @@
+SKY CRYPTO EXCHANGE — V26
+
+- Replaced KYC preview with a Supabase-backed basic application form.
+- Added customer KYC application history and status display.
+- Added real Admin KYC queue backed by RLS-protected kyc_applications.
+- Added approve/reject actions through review_kyc_application RPC; rejection requires a reason.
+- Added refresh controls and escaped output rendering for KYC records.
+- Added platform workspace link from index.html.
+- Updated README with database dependencies and explicit production limitations.
+
+Not included: identity-document verification, real deposits, withdrawals, custody, fiat services, real trading or production launch authorization.

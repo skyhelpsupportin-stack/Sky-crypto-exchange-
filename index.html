@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKY CRYPTO EXCHANGE V34</title>
+<style>
+:root{--bg:#080e1a;--panel:#111c2e;--line:#263751;--txt:#eef4ff;--muted:#93a3bc;--blue:#7898ff;--green:#26d6a0;--gold:#e9c77e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#20345c 0,transparent 38%),var(--bg);color:var(--txt);font:14px Inter,system-ui,Arial}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 4%;background:#0a1220f2;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:1px;font-size:16px;display:flex;gap:10px;align-items:center}.logo{background:linear-gradient(135deg,#a5baff,#607ce9);color:#071126;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:950}
+nav{display:flex;gap:3px}nav button{background:transparent;color:var(--muted);padding:9px 10px;font-size:11px}nav button.active,nav button:hover{background:#1b2a43;color:#fff}.headright{display:flex;gap:9px;align-items:center}.live{font-size:10px;color:var(--green);border:1px solid #286a59;padding:6px 9px;border-radius:20px}
+main{max-width:1400px;margin:auto;padding:28px 4% 60px}.page{display:none}.page.active{display:block}.eyebrow{font-size:10px;color:#9cb2ff;letter-spacing:1.8px;font-weight:800;text-transform:uppercase}h1{font-size:30px;margin:7px 0}.muted,.sub{color:var(--muted)}.sub{line-height:1.65;max-width:760px}.row{display:flex;justify-content:space-between;align-items:center;gap:15px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:20px}.card{background:linear-gradient(145deg,#142137,#0f1929);border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}.label{font-size:11px;color:var(--muted)}.big{font-size:23px;font-weight:850;margin:8px 0}.green{color:var(--green)}.section{margin-top:22px}.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:580px}th{text-align:left;color:var(--muted);font-size:10px;padding:12px;border-bottom:1px solid var(--line)}td{padding:13px 12px;border-bottom:1px solid #203047;font-size:12px}.asset{display:flex;align-items:center;gap:9px;font-weight:750}.coin{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#273a5a;color:#c6d4ff;font-weight:900}.right{text-align:right}
+button{border:0;border-radius:9px;font-weight:750;cursor:pointer}.primary{background:linear-gradient(135deg,#92aaff,#6682ef);color:#081326;padding:11px 16px}.secondary{background:#20314d;color:#dce6ff;padding:10px 14px}.warning{background:#282316;border:1px solid #64512b;color:#e8cd8c;padding:12px;border-radius:10px;font-size:11px;line-height:1.6;margin-top:14px}
+label{display:block;font-size:11px;color:var(--muted);margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;background:#0a1322;border:1px solid var(--line);border-radius:9px;color:white;outline:none}input:focus,textarea:focus{border-color:var(--blue)}.full{width:100%;margin-top:14px}.authwrap{max-width:480px;margin:25px auto}.authTabs{display:flex;background:#0a1322;padding:4px;border-radius:10px;margin:16px 0}.authTabs button{flex:1;background:transparent;color:var(--muted);padding:10px}.authTabs button.active{background:#243755;color:#fff}.placeholder{padding:23px;text-align:center;color:var(--muted);border:1px dashed #3a4c68;border-radius:12px;line-height:1.7}.sideNav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.sideNav button{background:#1b2b44;color:#b8c9ec;padding:9px 12px}.sideNav button.active{background:#536fd0;color:white}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.statline{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #203047}.step{display:flex;gap:12px;align-items:flex-start;padding:12px 0}.stepnum{width:27px;height:27px;border-radius:50%;background:#263b60;display:grid;place-items:center;font-weight:800;flex:none}.status{font-size:10px;border-radius:20px;padding:5px 8px;background:#342b19;color:#f0ce86}.empty{text-align:center;color:var(--muted);padding:25px}
+footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:#71819b;font-size:11px}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}nav button{padding:8px 5px;font-size:10px}}
+@media(max-width:650px){.formgrid{grid-template-columns:1fr}header{height:auto;min-height:64px;padding:10px 12px;flex-wrap:wrap;gap:8px}.brand{font-size:11px}.logo{width:30px;height:30px}nav{display:flex;order:3;width:100%;overflow-x:auto;padding:2px 0 5px;scrollbar-width:thin}nav button{white-space:nowrap;flex:none}.headright .live{display:none}main{padding:22px 13px}.grid4{grid-template-columns:1fr 1fr}.big{font-size:19px}}
+details{border-top:1px solid var(--line);padding:14px 2px}details summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0}.tablewrap{overflow-x:auto}button{cursor:pointer}.googleBtn{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff!important;color:#202124!important;border:1px solid #d6d9df!important;font-weight:700;width:100%;padding:13px;border-radius:9px;margin:18px 0 10px}.googleG{font-weight:900;font-size:19px;color:#4285f4}.orDivider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:10px;letter-spacing:1px;margin:18px 0}.orDivider:before,.orDivider:after{content:"";height:1px;background:var(--line);flex:1}.authLinks{display:flex;justify-content:space-between;gap:12px;margin:10px 0}.authLinks button{background:transparent;color:var(--blue);padding:6px 0;font-size:12px}.authExtra{margin-top:16px;padding:16px}.authExtra h3{margin:0 0 8px}.authExtra .row{display:flex;gap:10px;flex-wrap:wrap}.authExtra .row button{flex:1}
+.clickRow{cursor:pointer}.clickRow:hover{background:#17263b}.chartPeriod{padding:7px 11px;background:#17243a;color:var(--muted);border:1px solid var(--line);border-radius:7px}.chartPeriod.active{background:#263d64;color:#fff;border-color:var(--blue)}.candleChart{width:100%;min-height:280px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#0d1829,#0b1422)}.candleChart svg{display:block;width:100%;height:auto}.chartLegend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:10px}.chartLegend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.upDot{background:#26d6a0}.downDot{background:#ff6b7b}
+.watchBtn{padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#15243a;color:var(--muted);font-size:11px;white-space:nowrap}.watchBtn.saved{color:#f3d27b;border-color:#7c6736;background:#302817}.moverRow{cursor:pointer}.moverRow:hover{background:#17263b}.alertAction{padding:6px 8px;background:#26364f;color:#dce6ff;font-size:10px}.alertTriggered{color:#26d6a0}.alertWaiting{color:#f0ce86}.demoTag{display:inline-block;padding:5px 9px;border:1px solid #796337;border-radius:20px;color:#f0ce86;font-size:10px}
+.tradeGrid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px;align-items:start}.tradeGrid>.card{min-width:0}.bookHead,.bookRows .bookRow{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:5px;padding:7px 3px;font-size:10px}.bookHead{color:var(--muted);border-bottom:1px solid var(--line)}.bookRow span:nth-child(2),.bookRow span:nth-child(3),.bookHead span:nth-child(n+2){text-align:right}.bookRow{position:relative;border-bottom:1px solid #1d2c42}.bookRow.ask{color:#ff8994;background:linear-gradient(90deg,transparent 0%,rgba(255,107,123,.08) var(--fill),transparent var(--fill))}.bookRow.bid{color:#39d9a6;background:linear-gradient(90deg,transparent 0%,rgba(38,214,160,.08) var(--fill),transparent var(--fill))}.bookSpread{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 3px;border-block:1px solid var(--line);font-size:10px}.depthTrack{height:10px;border-radius:10px;overflow:hidden;display:flex;background:#26364c;margin:10px 0}.depthBuy{width:53%;background:#26d6a0}.depthSell{width:47%;background:#ff6b7b}.tradeGrid .sideNav{margin:8px 0}.tradeGrid .sideNav button{font-size:10px;padding:7px}.tradeGrid .placeholder{margin-top:10px}
+@media(max-width:1050px){.tradeGrid{grid-template-columns:1fr 1fr}.tradeGrid>.card:first-child{grid-column:1/-1}}@media(max-width:650px){.tradeGrid{grid-template-columns:1fr}.tradeGrid>.card:first-child{grid-column:auto}}
+.badge{display:inline-block;padding:4px 8px;border-radius:12px;background:#243044;color:#b8c8df;font-size:11px}.section .section{margin-top:16px}.adminNav{overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px}.adminNav button{white-space:nowrap;flex:none}.adminNav button.active{background:#536fd0;color:#fff}
+.menuToggle{width:40px;height:40px;min-width:40px;border-radius:12px;background:#17243a;color:#e8efff;border:1px solid #2a3b59;font-size:22px;display:grid;place-items:center;padding:0;cursor:pointer}
+header{justify-content:flex-start}.headright{margin-left:auto}
+.drawerShade{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:90;opacity:0;visibility:hidden;transition:.22s}.drawerShade.open{opacity:1;visibility:visible}
+.sideDrawer{position:fixed;z-index:91;inset:0 auto 0 0;width:min(330px,86vw);background:#0d1728;border-right:1px solid #293b58;transform:translateX(-105%);transition:transform .24s ease;display:flex;flex-direction:column;padding:18px 14px;overflow-y:auto;box-shadow:18px 0 45px rgba(0,0,0,.35)}.sideDrawer.open{transform:translateX(0)}
+.drawerHead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 18px;border-bottom:1px solid #263752}.drawerHead .brand{font-size:12px;gap:9px}.drawerHead .logo{width:34px;height:34px}
+.drawerClose{font-size:28px;line-height:1;width:36px;height:36px;padding:0;background:#1b2a43;color:#dbe6fb;border-radius:10px}
+.drawerCaption{font-size:10px;letter-spacing:2px;color:#8293b0;margin:18px 8px 8px}.drawerLinks{display:grid;gap:5px}
+.drawerLinks button{width:100%;text-align:left;background:transparent;color:#b7c4dc;padding:12px 13px;border-radius:10px;font-size:13px}
+.drawerLinks button:hover,.drawerLinks button.active{background:#1c2d49;color:#fff}.drawerFoot{margin-top:auto;padding:18px 8px 6px;color:#71829e;font-size:10px;line-height:1.5}
+.bottomNav{position:fixed;z-index:80;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:rgba(9,17,30,.97);border-top:1px solid #2b3c59;backdrop-filter:blur(14px)}
+.bottomNav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;color:#8f9fba;padding:5px 2px;font-size:10px;border-radius:10px}
+.bottomNav button.active{color:#c5d2ff;background:#172641}.bottomIcon{font-size:22px;line-height:1.1}
+body{padding-bottom:78px}
+@media(min-width:651px){.bottomNav{max-width:520px;left:50%;right:auto;transform:translateX(-50%);border:1px solid #2b3c59;border-bottom:0;border-radius:16px 16px 0 0}}
+@media(max-width:650px){header{flex-wrap:nowrap;min-height:70px;padding:10px 12px}.brand{font-size:10px;white-space:nowrap}.headright .secondary{padding:9px 11px;font-size:11px}.headright .live{display:none}main{padding-bottom:30px}}
+</style>
+</head>
+<body>
+<header>
+ <button class="menuToggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">☰</button><div class="brand"><div class="logo">S</div> SKY CRYPTO EXCHANGE</div>
+ 
+ <div class="headright"><span class="live" id="feedStatus">CONNECTING</span><button class="secondary" onclick="showPage('account')">Sign in</button></div>
+</header>
+<div class="drawerShade" id="drawerShade" onclick="closeMenu()"></div>
+<aside class="sideDrawer" id="sideDrawer" aria-label="Main menu" aria-hidden="true">
+<div class="drawerHead"><div class="brand"><span class="logo">S</span><span>SKY CRYPTO EXCHANGE</span></div><button class="drawerClose" onclick="closeMenu()" aria-label="Close menu">×</button></div>
+<div class="drawerCaption">MAIN MENU</div><div class="drawerLinks">
+<button class="active" data-page="overview">Overview</button><button data-page="markets">Markets</button><button data-page="watchlist">Watchlist</button><button data-page="alerts">Price Alerts</button><button data-page="coin">Coin Details</button><button data-page="trade">Trade</button><button data-page="portfolio">Portfolio / P&amp;L</button><button data-page="account">Account</button><button data-page="profile">Profile</button><button data-page="kyc">KYC</button><button data-page="wallet">Wallet</button><button data-page="deposit">Deposit</button><button data-page="withdraw">Withdrawal</button><button data-page="security">Security</button><button data-page="fees">Fees</button><button data-page="legal">Legal</button><button data-page="support">Support</button><button data-page="notifications">Notifications</button><button data-page="admin">Admin</button>
+</div><div class="drawerFoot">Development workspace · Real-money services disabled</div></aside>
+<main>
+<section class="page active" id="overview">
+ <div class="row"><div><div class="eyebrow">Digital asset dashboard</div><h1>Market overview</h1><div class="sub">Explore leading cryptocurrency markets with updated public market data.</div></div><button class="secondary" onclick="loadMarkets()">↻ Refresh</button></div>
+ <div class="warning"><b>Market-data mode:</b> LIVE means the public market-data request succeeded. Real trades, INR deposits/withdrawals and crypto custody are not enabled. This screen is pre-launch only.</div>
+ <div class="grid4"><div class="card"><div class="label">Bitcoin · BTC</div><div class="big" id="btcPrice">$—</div><div class="label" id="btcChange">Waiting for data</div></div><div class="card"><div class="label">Ethereum · ETH</div><div class="big" id="ethPrice">$—</div><div class="label" id="ethChange">Waiting for data</div></div><div class="card"><div class="label">Solana · SOL</div><div class="big" id="solPrice">$—</div><div class="label" id="solChange">Waiting for data</div></div><div class="card"><div class="label">Market feed</div><div class="big" id="feedText">Connecting</div><div class="label" id="lastUpdated">Not updated yet</div></div></div>
+ <div class="section cols"><div class="card"><h2>Top markets</h2><div class="tablewrap"><table><thead><tr><th>ASSET</th><th>PRICE</th><th>24H</th></tr></thead><tbody id="topRows"><tr><td colspan="3" class="empty">Loading…</td></tr></tbody></table></div><button class="secondary full" onclick="showPage('markets')">View markets</button></div><div class="card"><h2>Platform status</h2><p class="sub">Public market feed is separate from trading execution.</p><div class="row"><span class="muted">Market feed</span><span class="live" id="feedPill">Connecting</span></div><div class="row section"><span class="muted">Real trading</span><span class="status">Not enabled</span></div><div class="row section"><span class="muted">Wallet services</span><span class="status">Not enabled</span></div></div></div>
+<div class="cols section"><div class="card"><h2>Top Gainers · 24H</h2><div class="tablewrap"><table><thead><tr><th>ASSET</th><th>PRICE</th><th>CHANGE</th></tr></thead><tbody id="gainerRows"><tr><td colspan="3" class="empty">Loading market movers…</td></tr></tbody></table></div></div><div class="card"><h2>Top Losers · 24H</h2><div class="tablewrap"><table><thead><tr><th>ASSET</th><th>PRICE</th><th>CHANGE</th></tr></thead><tbody id="loserRows"><tr><td colspan="3" class="empty">Loading market movers…</td></tr></tbody></table></div></div></div>
+</section>
+<section class="page" id="markets"><div class="eyebrow">Explore assets</div><h1>Markets</h1><p class="sub">Prices, daily movement, market capitalization and volume.</p><div class="card section"><div class="row"><h2>Cryptocurrency prices</h2><button class="secondary" onclick="loadMarkets()">Refresh</button></div><label>Search asset</label><input id="marketSearch" placeholder="Search Bitcoin, ETH, Solana…" oninput="filterMarkets()"><div class="tablewrap section"><table><thead><tr><th>ASSET</th><th>PRICE</th><th>24H CHANGE</th><th>MARKET CAP</th><th class="right">24H VOLUME</th><th>WATCHLIST</th></tr></thead><tbody id="allRows"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div></div></section>
+
+
+<section class="page" id="watchlist"><div class="eyebrow">Your saved assets</div><h1>Watchlist</h1><p class="sub">Keep an eye on selected cryptocurrencies. Your watchlist is stored only in this browser on this device.</p><div class="card section"><div class="row wrap"><h2>My watchlist</h2><button class="secondary" onclick="renderWatchlist()">Refresh list</button></div><div class="tablewrap"><table><thead><tr><th>ASSET</th><th>PRICE</th><th>24H CHANGE</th><th>MARKET CAP</th><th>ACTION</th></tr></thead><tbody id="watchRows"><tr><td colspan="5" class="empty">Your watchlist is empty. Add coins from Markets.</td></tr></tbody></table></div><p id="watchStatus" class="sub">Watchlist is saved locally in this browser only.</p></div></section>
+<section class="page" id="alerts"><div class="eyebrow">Market monitoring</div><h1>Price Alerts</h1><p class="sub">Create local price thresholds for coins in the loaded market list. Alerts are checked when this page is open and market data refreshes.</p>
+<div class="warning"><b>Browser-only alerts:</b> Alerts are stored on this device and checked only while this website is open and market data is refreshing. No push notification, email, SMS or background monitoring is active.</div>
+<div class="cols section"><div class="card"><h2>Create Price Alert</h2><label>Cryptocurrency</label><select id="alertCoin"></select><label>Condition</label><select id="alertCondition"><option value="above">Price goes above</option><option value="below">Price goes below</option></select><label>Target price (USD)</label><input id="alertTarget" type="number" min="0.00000001" step="any" placeholder="Enter target price"><button class="primary full" onclick="addPriceAlert()">Create Alert</button><p id="alertFormStatus" class="sub" aria-live="polite">Create an alert using a USD target price.</p></div>
+<div class="card"><h2>My Price Alerts</h2><div class="tablewrap"><table><thead><tr><th>COIN</th><th>CONDITION</th><th>TARGET</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="alertRows"><tr><td colspan="5" class="empty">No price alerts yet.</td></tr></tbody></table></div><p id="alertStatus" class="sub">Alerts are stored locally in this browser.</p></div></div>
+<div class="card section"><h2>Triggered Alerts</h2><div id="triggeredAlerts" class="placeholder">No alerts triggered yet.</div></div></section>
+<section class="page" id="coin"><div class="eyebrow">Asset analytics</div><h1 id="coinTitle">Bitcoin (BTC)</h1><p class="sub">Coin details and public market history. Select a coin from Markets to view its details.</p>
+<div class="grid4 section"><div class="card"><div class="label">Current price</div><div class="big" id="coinPrice">$—</div></div><div class="card"><div class="label">24h change</div><div class="big" id="coinChange">—</div></div><div class="card"><div class="label">Market cap</div><div class="big" id="coinMarketCap">—</div></div><div class="card"><div class="label">24h volume</div><div class="big" id="coinVolume">—</div></div></div>
+<div class="cols section"><div class="card"><div class="row wrap"><div><h2 id="chartHeading">BTC / USD · Candlestick</h2><p class="sub" id="chartCaption">Public historical OHLC data when available</p></div><div class="row wrap"><button class="chartPeriod active" data-days="1" onclick="changeChartPeriod(1,this)">1D</button><button class="chartPeriod" data-days="7" onclick="changeChartPeriod(7,this)">7D</button><button class="chartPeriod" data-days="30" onclick="changeChartPeriod(30,this)">30D</button><button class="chartPeriod" data-days="90" onclick="changeChartPeriod(90,this)">90D</button></div></div><div id="candleChart" class="candleChart"><div class="empty">Loading historical market data…</div></div><div class="chartLegend"><span><i class="upDot"></i> Price closed higher</span><span><i class="downDot"></i> Price closed lower</span></div><p class="sub" id="chartStatus">Chart uses public market data and may be unavailable if the data provider rate-limits requests.</p></div>
+<div class="card"><h2>Market information</h2><div class="statline"><span>Asset</span><b id="coinSymbol">BTC</b></div><div class="statline"><span>Market rank</span><b id="coinRank">—</b></div><div class="statline"><span>24h high</span><b id="coinHigh">—</b></div><div class="statline"><span>24h low</span><b id="coinLow">—</b></div><div class="statline"><span>Circulating supply</span><b id="coinSupply">—</b></div><div class="statline"><span>Total supply</span><b id="coinTotalSupply">—</b></div><div class="warning section">Market information only. This chart is not an order book and does not enable buying or selling.</div></div></div>
+</section>
+<section class="page" id="trade"><div class="eyebrow">Spot trading terminal</div><h1>Trading Dashboard</h1><p class="sub">Spot market workspace. Public prices are reference data. Real orders must be routed through the server-side matching engine and settled against the wallet ledger.</p>
+<div class="warning"><b>Live trading engine not yet connected:</b> No orders are sent and no balances change until an approved liquidity venue, matching engine and ledger settlement service are deployed and tested.</div>
+<div class="row section wrap"><div><h2 id="terminalPair">BTC / USD</h2><div class="sub">Public reference price · <b id="terminalPrice">$—</b></div></div><div class="row wrap"><span class="status">ORDER BOOK · ENGINE PENDING</span><button class="secondary" onclick="openCoinDetail('bitcoin')">Open BTC chart</button></div></div>
+<div class="tradeGrid section">
+ <div class="card"><div class="row"><h2>Price Chart</h2><span class="status">Reference data</span></div><div id="tradeChartMini" class="placeholder">Open Coin Details to view public candlestick history.</div><p class="sub">Use Coin Details for public OHLC candles and time ranges.</p><button class="secondary" onclick="openCoinDetail('bitcoin')">View Candlestick Chart</button></div>
+ <div class="card"><div class="row"><h2>Order Book</h2><span class="status" id="orderBookStatus">Live server order book · loading</span></div><div class="bookHead"><span>PRICE (USD)</span><span>SIZE (BTC)</span><span>TOTAL</span></div><div id="askRows" class="bookRows"></div><div class="bookSpread"><span>Reference price</span><b id="bookMid">$—</b><span class="muted">Live exchange orders</span></div><div id="bidRows" class="bookRows"></div><div class="bookHead section"><span>DEPTH</span><span>BUY / SELL</span></div><div class="depthTrack"><div class="depthBuy"></div><div class="depthSell"></div></div><p class="sub">Only open customer limit orders from the SKY matching engine are shown.</p></div>
+ <div class="card"><h2>Order Entry</h2><div class="authTabs"><button id="buyTab" class="active" onclick="setTradeSide('buy')">Buy</button><button id="sellTab" onclick="setTradeSide('sell')">Sell</button></div><div class="row"><label>Order Type</label><span class="status">Server-side limit matching</span></div><div class="sideNav"><button id="marketOrderTab" disabled title="Not enabled">Market</button><button id="limitOrderTab" class="active" onclick="setOrderType('limit',this)">Limit</button><button id="stopOrderTab" disabled title="Not enabled">Stop</button></div><label>Asset Pair</label><select id="tradePair" onchange="updateTradePair()"><option value="bitcoin">BTC / USD</option><option value="ethereum">ETH / USD</option><option value="solana">SOL / USD</option><option value="matic-network">POL / USD</option><option value="binancecoin">BNB / USD</option></select><label id="tradePriceLabel">Estimated market price (USD)</label><input id="tradePriceInput" disabled placeholder="Reference price unavailable"><label>Amount (USD)</label><input id="tradeAmount" type="number" min="0" placeholder="0.00" oninput="calculateTradePreview()"><div class="statline"><span>Estimated quantity</span><b id="tradeQuantity">—</b></div><div class="statline"><span>Estimated total</span><b id="tradeTotal">—</b></div><button class="primary full" onclick="submitSpotLimitOrder()">Place Limit Buy / Sell Order</button><button class="secondary full" onclick="loadMySpotOrders()">Refresh My Orders</button><div id="tradePreviewStatus" class="warning">Limit orders are submitted to the server-side matching engine after V37 SQL is deployed and your exchange ledger has verified funds. Market and stop orders remain disabled.</div></div>
+ <div class="card section"><div class="row"><h2>My Orders</h2><button class="secondary" onclick="loadMySpotOrders()">Refresh</button></div><div class="tablewrap"><table><thead><tr><th>PAIR</th><th>SIDE</th><th>PRICE</th><th>QUANTITY</th><th>STATUS</th><th>CREATED</th></tr></thead><tbody id="mySpotOrderRows"><tr><td colspan="6" class="empty">Sign in to view your orders.</td></tr></tbody></table></div></div>
+ <div class="card"><h2>Recent Trades</h2><span class="status" id="recentTradesStatus">Recent exchange fills · loading</span><div class="tablewrap section"><table><thead><tr><th>TIME</th><th>PRICE</th><th>SIZE</th><th>SIDE</th></tr></thead><tbody id="recentTradeRows"><tr><td colspan="4" class="empty">Demo trades will be generated for the selected pair.</td></tr></tbody></table></div><p class="sub">Only completed fills recorded by the SKY matching engine are shown.</p></div>
+</div></section>
+<section class="page" id="portfolio"><div class="eyebrow">Account assets</div><h1>Portfolio</h1>
+<p class="sub">A consolidated view of settled assets, open-order reservations and transaction history from the server ledger.</p>
+<div class="warning">Portfolio data is not available until the ledger read API is deployed. Demo funds are not shown as real assets.</div>
+<div class="grid4 section"><div class="card"><div class="label">Portfolio value</div><div class="big" id="portfolioValue">Unavailable</div></div><div class="card"><div class="label">Available</div><div class="big" id="portfolioAvailable">Unavailable</div></div><div class="card"><div class="label">In orders</div><div class="big" id="portfolioReserved">Unavailable</div></div><div class="card"><div class="label">24h change</div><div class="big">Unavailable</div></div></div>
+<div class="card section"><h2>Asset allocation</h2><div id="portfolioAssets" class="placeholder">No ledger portfolio data available.</div></div>
+<div class="card section"><h2>Recent account activity</h2><div id="portfolioHistory" class="placeholder">No ledger transactions available.</div></div>
+<button class="secondary section" onclick="loadSkyPortfolio()">Refresh portfolio</button></section>
+<section class="page" id="account"><div class="eyebrow">Account access</div><h1>Sign in / Create account</h1><div class="card authwrap"><div class="authTabs"><button id="loginTab" class="active" onclick="authMode('login')">Sign in</button><button id="registerTab" onclick="authMode('register')">Register</button></div><div class="placeholder"><b id="authTitle">Sign in to your account</b><p id="authDescription">Sign in with email and password, or use Google if Google sign-in is enabled in Supabase.</p></div><button type="button" class="googleBtn full" onclick="googleLoginPreview()"><span class="googleG">G</span><span id="googleButtonText">Continue with Google</span></button><div class="orDivider"><span>OR CONTINUE WITH EMAIL</span></div><label>Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="Enter your email address"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Enter your password"><button class="primary full" type="button" onclick="emailLoginPreview()" id="emailAuthButton">Continue with Email</button><div class="authLinks"><button type="button" onclick="authActionPreview('forgot')">Forgot password?</button><button type="button" onclick="authActionPreview('verify')">Resend verification</button></div><div class="card authExtra"><h3>Account recovery & verification</h3><p class="sub">Use the recovery actions below with your registered email. Supabase sends the reset or confirmation email.</p><div class="row wrap"><button type="button" onclick="authActionPreview('reset')">Send Password Reset Email</button><button type="button" onclick="authActionPreview('resend')">Resend Verification Email</button></div></div><p id="authFeedback" class="sub" aria-live="polite">Connecting to secure authentication…</p><div class="warning">Authentication is connected to Supabase. Enable Google OAuth in the Supabase dashboard before using Google sign-in.</div></div></section>
+<section class="page" id="profile"><div class="eyebrow">Personal account</div><h1>User profile</h1><p class="sub">Manage the basic profile attached to your signed-in SKY account.</p><div class="cols section"><div class="card"><div class="row"><h2>Personal information</h2><span class="status" id="profileStatus">Checking session</span></div><label>Full name</label><input id="profileDisplayName" maxlength="80" placeholder="Enter full name"><label>Email address</label><input id="profileEmail" type="email" disabled><button class="primary full" id="saveProfileButton" onclick="saveSkyProfile()">Save profile</button><p id="profileFeedback" class="sub" aria-live="polite"></p><div class="warning">Only your display name is currently stored in the existing profiles table. Phone, address and identity documents are not collected here.</div></div><div class="card"><h2>Account verification</h2><div class="statline"><span class="muted">Email verification</span><span class="status" id="profileEmailStatus">Checking</span></div><div class="statline"><span class="muted">Identity verification</span><span class="status">Not configured</span></div><div class="statline"><span class="muted">Account security</span><span class="status">Review required</span></div><button class="secondary full" onclick="showPage('kyc')">Open KYC information</button><button class="secondary full" onclick="skySignOut()">Sign out</button></div></div></section>
+<section class="page" id="kyc"><div class="eyebrow">Identity verification</div><h1>KYC verification</h1><p class="sub">Submit your basic identity information and track its review status. This form does not collect identity document images or document numbers.</p><div class="cols section"><div class="card"><div class="row"><h2>Identity details</h2><span class="status" id="kycFormStatus">Sign in required</span></div><form id="kycForm" onsubmit="submitSkyKyc(event)"><label>Full legal name</label><input id="kycLegalName" maxlength="120" required placeholder="As shown on your identity document"><label>Country of residence</label><select id="kycCountry" required><option value="">Select country</option><option value="IN">India</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="AE">United Arab Emirates</option><option value="CA">Canada</option><option value="AU">Australia</option></select><label>Document type</label><select id="kycDocumentType" required><option value="">Select document type</option><option value="passport">Passport</option><option value="national_id">National ID</option><option value="driving_license">Driving licence</option></select><button class="primary full" type="submit">Submit KYC application</button><p id="kycSubmitFeedback" class="sub" aria-live="polite"></p></form><div class="warning">Do not email or paste Aadhaar/PAN numbers, document photos, passwords, OTPs, private keys or recovery phrases here. Secure document verification is a separate integration and is not active.</div></div><div class="card"><div class="row"><h2>My KYC applications</h2><button class="secondary" type="button" onclick="loadMyKyc()">Refresh</button></div><div id="myKycApplications" class="placeholder">Sign in to view your KYC status.</div><div class="warning">Submitting this form does not mean your identity has been verified or that trading services are available.</div></div></div></section>
+<section class="page" id="wallet"><div class="eyebrow">Assets</div><h1>Wallet Dashboard</h1>
+<p class="sub">Your account asset overview. Balances must come from the server-side ledger; this page never invents balances or wallet addresses.</p>
+<div class="warning"><b>Wallet activation pending:</b> No deposit address or withdrawal signing service is configured. Do not send funds to this website until official launch.</div>
+<div class="grid4 section"><div class="card"><div class="label">Total balance</div><div class="big" id="walletTotalBalance">Unavailable</div><span class="status">Ledger connection pending</span></div><div class="card"><div class="label">Available balance</div><div class="big" id="walletAvailableBalance">Unavailable</div><span class="status">Ledger connection pending</span></div><div class="card"><div class="label">Reserved in orders</div><div class="big" id="walletReservedBalance">Unavailable</div><span class="status">Ledger connection pending</span></div><div class="card"><div class="label">Wallet status</div><div class="big" style="font-size:18px">Not activated</div><span class="status">Provider setup required</span></div></div>
+<div class="cols section"><div class="card"><h2>Deposit</h2><p class="sub">Manage INR and crypto deposits separately.</p><button class="primary full" onclick="showPage('deposit')">Open Deposit</button></div>
+<div class="card"><h2>Withdraw</h2><p class="sub">Submit requests only after account verification, 2FA, balance checks and transaction screening are live.</p><button class="primary full" onclick="showPage('withdraw')">Open Withdrawal Form</button><div class="placeholder section">Blockchain signing and broadcasting are not active yet.</div></div></div>
+<div class="card section"><div class="row"><h2>Supported networks</h2><span class="status">Registry configured · wallet service pending</span></div><div class="tablewrap"><table><thead><tr><th>ASSET</th><th>NETWORK</th><th>WALLET STATUS</th></tr></thead><tbody><tr><td>BTC</td><td>Bitcoin</td><td>Not activated</td></tr><tr><td>ETH</td><td>Ethereum</td><td>Not activated</td></tr><tr><td>POL</td><td>Polygon</td><td>Not activated</td></tr><tr><td>BNB</td><td>BSC</td><td>Not activated</td></tr><tr><td>SOL</td><td>Solana</td><td>Not activated</td></tr></tbody></table></div></div>
+<div class="card section"><h2>Wallet activity</h2><div id="walletActivity" class="placeholder">Ledger history will appear after the read-only portfolio API is configured.</div></div></section>
+<section class="page" id="deposit"><div class="eyebrow">Add funds</div><h1>Deposit</h1><p class="sub">Deposit is separate from withdrawal. INR deposits support UPI or Bank Transfer, with a ₹1,000 minimum and ₹1,00,000 maximum per request.</p><div class="warning"><b>Pre-launch:</b> Payment collection is not connected. Do not transfer money until official payment instructions are generated by the approved provider.</div><div class="card section"><div class="card"><h2>Deposit</h2>
+ <div class="card section"><h3>INR Deposit · UPI / Bank</h3><p class="sub">UPI collect, QR payment and bank transfer instructions will be generated by the approved payment provider after merchant onboarding.</p><div class="statline"><span>UPI payment</span><span class="status">Provider connection pending</span></div><div class="statline"><span>Bank transfer</span><span class="status">Provider connection pending</span></div><button class="secondary full" type="button" disabled aria-disabled="true">INR deposit will activate after provider approval</button></div>
+ <div class="card section"><h3>INR Deposit Amount</h3><label for="inrDepositAmount">Amount (INR)</label><input id="inrDepositAmount" type="number" min="1000" max="100000" step="1" required placeholder="₹1,000 – ₹1,00,000"><p class="sub">Minimum ₹1,000 · Maximum ₹1,00,000 per deposit</p><label for="inrDepositMethod">Payment method</label><select id="inrDepositMethod"><option value="upi">UPI</option><option value="bank">Bank Transfer</option></select><button class="secondary full" type="button" disabled>Continue after payment provider approval</button></div>
+ <div class="card section"><h3>Crypto Deposit</h3><label for="depositAsset">Asset</label><select id="depositAsset"><option value="">Choose cryptocurrency</option><option>BTC</option><option>ETH</option><option>POL</option><option>BNB</option><option>SOL</option><option>USDT</option></select>
+ <label for="depositNetwork">Network</label><select id="depositNetwork"><option value="">Select network</option><option>Bitcoin</option><option>Ethereum</option><option>Polygon</option><option>BSC</option><option>Solana</option></select>
+ <div class="placeholder section"><b>Deposit address unavailable</b><br>A unique address will appear only after wallet infrastructure and deposit monitoring are deployed and verified.</div>
+ <button class="primary full" type="button" disabled aria-disabled="true">Crypto deposit service not activated</button></div></div></section>
+<section class="page" id="withdraw"><div class="eyebrow">Send funds</div><h1>Withdrawal</h1><p class="sub">Withdrawal is separate from deposit. Choose Bank, UPI or Crypto withdrawal.</p><div class="warning"><b>Pre-launch:</b> Requests do not send money until payout and wallet signing providers are connected and verified.</div><div class="card section"><div class="card"><h2>Withdrawal request</h2>
+ <form id="withdrawalRequestForm" autocomplete="off">
+ <div id="withdrawCryptoAssetFields" hidden><label for="withdrawAsset">Crypto asset</label><select id="withdrawAsset" name="asset"><option value="">Choose asset</option><option>BTC</option><option>ETH</option><option>POL</option><option>BNB</option><option>SOL</option><option>USDT</option></select></div>
+ <label for="withdrawMethod">Withdrawal method</label><select id="withdrawMethod" name="method" required onchange="toggleWithdrawalMethod()"><option value="">Choose method</option><option value="bank">Bank Account (INR)</option><option value="upi">UPI (INR)</option><option value="crypto">Crypto wallet</option></select>
+ <div id="withdrawBankFields" hidden><label for="withdrawBankName">Account holder name</label><input id="withdrawBankName" maxlength="100" placeholder="Name as per bank account"><label for="withdrawAccountNumber">Bank account number</label><input id="withdrawAccountNumber" inputmode="numeric" maxlength="34" placeholder="Account number"><label for="withdrawIfsc">IFSC code</label><input id="withdrawIfsc" maxlength="11" placeholder="e.g. HDFC0001234" autocapitalize="characters"></div>
+ <div id="withdrawUpiFields" hidden><label for="withdrawUpiId">UPI ID</label><input id="withdrawUpiId" maxlength="100" placeholder="name@bank"></div>
+ <div id="withdrawCryptoFields" hidden><label for="withdrawNetwork">Network</label><select id="withdrawNetwork"><option value="">Select network</option><option>Bitcoin</option><option>Ethereum</option><option>Polygon</option><option>BSC</option><option>Solana</option></select><label for="withdrawAddress">Destination wallet address</label><input id="withdrawAddress" maxlength="200" placeholder="Enter destination address"></div>
+ <label for="withdrawAmount" id="withdrawAmountLabel">Amount (INR)</label><input id="withdrawAmount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+ <p class="muted small">Bank/UPI payouts require a verified INR payout provider and compliance approval. Crypto withdrawals require a secure signing service. A request is not a completed transfer.</p>
+ <button class="primary full" type="submit">Submit withdrawal request</button>
+ <div id="withdrawalRequestFeedback" class="placeholder section" role="status" aria-live="polite">Bank/UPI requests are in INR. Crypto requests use the selected asset. A request is not a transfer.</div>
+ </form></div>
+<div class="card section"><div class="row"><h2>Withdrawal request history</h2><button class="secondary" type="button" onclick="loadMyPayoutHistory()">Refresh</button></div><div id="myPayoutHistory" class="placeholder">Sign in to view withdrawal requests.</div></div><div class="card section"><h2>Transaction history</h2><div class="placeholder">Completed transfers will appear only after a verified payout provider or secure blockchain service is connected.</div></div>
+</section>
+</section>
+<section class="page" id="security"><div class="eyebrow">Account protection</div><h1>Security Center</h1>
+<p class="sub">Manage your account password and active sign-in session. Advanced controls require additional server-side security integrations.</p>
+<div class="warning"><b>Security status:</b> Password changes and session sign-out use Supabase Authentication. TOTP 2FA, device history, login alerts and withdrawal allowlists are not configured yet.</div>
+<div class="grid4">
+ <div class="card"><div class="label">Email verification</div><div class="big" id="securityEmailStatus" style="font-size:18px">Checking…</div><span class="status">Supabase Auth</span></div>
+ <div class="card"><div class="label">Current session</div><div class="big" id="securitySessionStatus" style="font-size:18px">Checking…</div><span class="status">Supabase Auth</span></div>
+ <div class="card"><div class="label">Two-factor authentication</div><div class="big" style="font-size:18px">Not configured</div><span class="status">Provider setup required</span></div>
+ <div class="card"><div class="label">Withdrawal protection</div><div class="big" style="font-size:18px">Not active</div><span class="status">Withdrawal service disabled</span></div>
+</div>
+<div class="cols section">
+ <div class="card"><h2>Change password</h2><form id="changePasswordForm" onsubmit="changeSkyPassword(event)">
+ <label for="newSkyPassword">New password</label><input id="newSkyPassword" type="password" minlength="10" autocomplete="new-password" required placeholder="At least 10 characters">
+ <label for="confirmSkyPassword">Confirm new password</label><input id="confirmSkyPassword" type="password" minlength="10" autocomplete="new-password" required placeholder="Re-enter new password">
+ <button class="primary full" type="submit">Update password</button><p id="passwordChangeFeedback" class="sub" role="status"></p>
+ </form></div>
+ <div class="card"><h2>Sign out sessions</h2><p class="sub">Sign out from this browser or request sign-out from all sessions linked to this account.</p>
+ <button class="secondary full" type="button" onclick="signOutSkySessions('local')">Sign out this device</button>
+ <button class="secondary full section" type="button" onclick="signOutSkySessions('global')">Sign out all devices</button>
+ <p id="sessionActionFeedback" class="sub" role="status"></p>
+ </div>
+</div>
+<div class="card section"><h2>Additional security controls</h2>
+<div class="statline"><span>Authenticator-based 2FA</span><span class="status">Not configured</span></div>
+<div class="statline"><span>New-device login alerts</span><span class="status">Not configured</span></div>
+<div class="statline"><span>Device/session history</span><span class="status">Not configured</span></div>
+<div class="statline"><span>Withdrawal address allowlist</span><span class="status">Not configured</span></div>
+<p class="sub">These controls will be enabled only after secure backend and provider configuration. Never share passwords, OTPs, private keys or recovery phrases.</p>
+</div></section>
+<section class="page" id="fees"><div class="eyebrow">Transparent pricing</div><h1>Fees & Limits</h1><p class="sub">Fee schedule layout preview. No trading, deposit or withdrawal service is currently available.</p><div class="warning"><b>No fees have been published.</b> The values below are intentionally not estimated. A real fee schedule must be approved and disclosed before any service launches.</div><div class="card section"><h2>Fee schedule</h2><div class="tablewrap"><table><thead><tr><th>SERVICE</th><th>FEE</th><th>STATUS</th></tr></thead><tbody><tr><td>Spot trading</td><td>Not published</td><td><span class="status">Unavailable</span></td></tr><tr><td>Crypto deposit</td><td>Not published</td><td><span class="status">Unavailable</span></td></tr><tr><td>Crypto withdrawal</td><td>Not published</td><td><span class="status">Unavailable</span></td></tr><tr><td>INR payment services</td><td>Not published</td><td><span class="status">Unavailable</span></td></tr></tbody></table></div></div><div class="card section"><h2>Limits</h2><p class="sub">Transaction limits, minimums, maximums and applicable network charges will be disclosed only after the relevant services, compliance controls and service providers are finalized.</p></div></section>
+<section class="page" id="legal"><div class="eyebrow">Policies & risk information</div><h1>Legal & Risk Center</h1><p class="sub">This section is a website-content placeholder, not final legal documentation or a statement that the platform is authorized to operate.</p><div class="warning"><b>Important:</b> SKY CRYPTO EXCHANGE is currently a frontend prototype. It is not accepting customers or funds and does not provide exchange, custody, deposit or withdrawal services. Obtain qualified legal and compliance review before any public launch.</div><div class="cols section"><div class="card"><h2>Documents planned for launch</h2><div class="statline"><span>Terms of Service</span><span class="status">Draft pending</span></div><div class="statline"><span>Privacy Policy</span><span class="status">Draft pending</span></div><div class="statline"><span>Risk Disclosure</span><span class="status">Draft pending</span></div><div class="statline"><span>AML / CFT Policy</span><span class="status">Review pending</span></div><div class="statline"><span>Complaints & Grievance Policy</span><span class="status">Draft pending</span></div></div><div class="card"><h2>Crypto risk disclosure</h2><p class="sub">Crypto-assets can be highly volatile. You may lose some or all of the money you invest. Transfers may be irreversible, and legal protections vary by product and jurisdiction.</p><p class="sub">Do not treat market prices shown here as investment advice, an offer, or a recommendation to buy or sell.</p></div></div><div class="card section"><h2>India launch readiness</h2><p class="sub">Before offering virtual digital asset services in India, obtain specialist advice on applicable business, tax, consumer, data-protection and regulatory obligations, including any applicable FIU-IND registration and AML/CFT requirements. This prototype does not establish compliance or authorization.</p></div></section>
+
+<section class="page" id="support"><div class="eyebrow">Customer assistance</div><h1>Support Center</h1><p class="sub">Find answers to common questions or preview how to contact the SKY CRYPTO EXCHANGE support team.</p>
+<div class="warning"><b>Prototype notice:</b> Support requests are saved to your signed-in Supabase account. This is an in-app ticket system; email replies are not configured.</div>
+<div class="cols section">
+<div class="card"><h2>Contact Support</h2><p class="sub">Describe your question. Do not include passwords, OTPs, private keys, recovery phrases or sensitive financial information.</p>
+<form id="supportForm" onsubmit="submitSupport(event)">
+<div class="formgrid"><label>Full name<input id="supportName" type="text" placeholder="Enter your name" required></label><label>Email address<input id="supportEmail" type="email" placeholder="you@example.com" required></label></div>
+<label>Topic<select id="supportTopic" required><option value="">Choose a topic</option><option>Account access</option><option>Profile or KYC</option><option>Market data</option><option>Security</option><option>General question</option></select></label>
+<label>Message<textarea id="supportMessage" rows="5" placeholder="How can we help?" required></textarea></label>
+<button class="primary" type="submit">Submit Support Ticket</button><p id="supportResult" class="sub" aria-live="polite">Sign in before submitting a support ticket.</p>
+</form></div>
+<div class="card"><h2>Support Information</h2><div class="statline"><span>Support channel</span><span class="status">Support tickets + chat thread</span></div><div class="statline"><span>Ticket tracking</span><span class="status">Available after sign-in</span></div><div class="statline"><span>Response hours</span><span class="status">Not guaranteed yet</span></div><div class="placeholder section">Support email: skyhelpsupport.in@gmail.com · Ticket records are stored in Supabase for your account.</div><h3>Safety reminder</h3><p class="sub">Our future support team should never ask you to reveal your password, OTP, private key or wallet recovery phrase.</p></div></div>
+<div class="card section"><div class="row"><h2>Live support conversation</h2><button class="secondary" type="button" onclick="loadMySupportTickets()">Refresh</button></div><div id="mySupportTickets" class="placeholder">Sign in to view your support tickets.</div><div id="supportConversation" class="section" hidden><h3 id="supportConversationTitle">Ticket conversation</h3><div id="supportMessages" class="placeholder"></div><label>Reply</label><textarea id="supportReplyText" rows="3" maxlength="5000" placeholder="Write your reply"></textarea><button class="primary" type="button" onclick="sendSupportReply()">Send reply</button><p id="supportReplyFeedback" class="sub" aria-live="polite"></p></div></div>
+<div class="card section"><h2>Frequently Asked Questions</h2>
+<details><summary>Is SKY CRYPTO EXCHANGE accepting deposits or withdrawals?</summary><p class="sub">No. This is currently a frontend prototype. Deposits, withdrawals, custody and trading are disabled.</p></details>
+<details><summary>Why does the market page show LIVE?</summary><p class="sub">LIVE indicates only that the public market-data request was successful. It does not mean that trading is active.</p></details>
+<details><summary>Can I create or verify an account now?</summary><p class="sub">No. Email/password sign-in and profile access use Supabase. KYC basic application submission is connected; identity document verification is not active.</p></details>
+<details><summary>Can I contact a real support agent?</summary><p class="sub">Not yet. A verified support email and ticket system have not been configured. The support ticket form saves to Supabase for signed-in users; email replies are not configured.</p></details>
+<details><summary>When will the exchange go live?</summary><p class="sub">No launch date has been set. Backend development, legal and compliance review, security testing and required service integrations must be completed first.</p></details>
+</div></section>
+<section class="page" id="notifications"><div class="eyebrow">Account updates</div><h1>Notifications</h1><p class="sub">Announcements published by SKY CRYPTO EXCHANGE administrators.</p><div class="card section"><div class="row"><h2>My notifications</h2><button class="secondary" onclick="loadSkyNotifications()">Refresh</button></div><div id="skyNotificationsList" class="placeholder">Sign in to view notifications.</div></div></section>
+<section class="page" id="admin">
+<div class="eyebrow">Administration</div><h1>Admin Dashboard</h1><p class="sub">Live dashboard data is loaded from Supabase after administrator verification.</p><div class="sideNav adminNav"><button class="active" onclick="adminTab('summary',this)">Overview</button><button onclick="adminTab('users',this)">Users</button><button onclick="adminTab('kyc',this)">KYC</button><button onclick="adminTab('tickets',this)">Support</button><button onclick="adminTab('deposits',this)">Deposits</button><button onclick="adminTab('withdrawals',this)">Withdrawals</button><button onclick="adminTab('orders',this)">Orders</button><button onclick="adminTab('assets',this)">Assets & Networks</button><button onclick="adminTab('fees',this)">Fees & Limits</button><button onclick="adminTab('reports',this)">Reports</button><button onclick="adminTab('audit',this)">Audit Logs</button><button onclick="adminTab('announcements',this)">Announcements</button><button onclick="adminTab('settings',this)">Settings</button></div><div class="card" id="adminContent"><div class="grid4"><div><div class="label">Registered users</div><div class="big">—</div></div><div><div class="label">Pending KYC</div><div class="big">—</div></div><div><div class="label">Orders</div><div class="big">—</div></div><div><div class="label">System status</div><div class="big" style="font-size:16px">Design preview</div></div></div><div class="warning">No real user information or transactions are connected. Admin login and role permissions must be implemented securely before deployment.</div></div></section>
+</main>
+<footer>© 2026 SKY CRYPTO EXCHANGE · Development build · No real trading, custody, deposits or withdrawals</footer>
+<script>
+const api='https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=30&page=1&sparkline=false&price_change_percentage=24h';let marketData=[];
+const money=n=>n==null?'—':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:n<1?5:2}).format(n);
+function pct(n){return n==null?'—':(n>=0?'+':'')+n.toFixed(2)+'%'}
+function toggleMenu(){const d=document.getElementById('sideDrawer'),s=document.getElementById('drawerShade'),b=document.getElementById('menuToggle');const open=!d.classList.contains('open');d.classList.toggle('open',open);s.classList.toggle('open',open);d.setAttribute('aria-hidden',String(!open));b.setAttribute('aria-expanded',String(open))}
+function closeMenu(){const d=document.getElementById('sideDrawer'),s=document.getElementById('drawerShade'),b=document.getElementById('menuToggle');if(d){d.classList.remove('open');d.setAttribute('aria-hidden','true')}if(s)s.classList.remove('open');if(b)b.setAttribute('aria-expanded','false')}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.drawerLinks button,.bottomNav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));closeMenu();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.drawerLinks button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.addEventListener('click',e=>{const b=e.target.closest('.bottomNav button[data-page]');if(b)showPage(b.dataset.page)});
+function authMode(m){document.getElementById('loginTab').classList.toggle('active',m==='login');document.getElementById('registerTab').classList.toggle('active',m==='register');document.getElementById('authTitle').textContent=m==='login'?'Sign in to your account':'Registration page preview';document.getElementById('authDescription').textContent=m==='login'?'Sign in with email and password, or use Google if Google sign-in is enabled in Supabase.':'Create an account with Google or email and password. Registration will be connected when the backend is added.';document.getElementById('googleButtonText').textContent=m==='login'?'Continue with Google':'Sign up with Google';document.getElementById('emailAuthButton').textContent=m==='login'?'Continue with Email':'Register with Email';document.getElementById('authFeedback').textContent='Preview only. This authentication option is not connected yet.'}
+function authActionPreview(action){const messages={forgot:'Password recovery preview selected. A secure reset email flow will be connected after backend setup; no email has been sent.',verify:'Email verification preview selected. Account verification is not active and no verification email has been sent.',reset:'Reset Password screen preview selected. Password changes are disabled until secure authentication is configured.',resend:'Resend Verification preview selected. No verification message has been sent.'};document.getElementById('authFeedback').textContent=messages[action]||'Preview only. This action is not connected.'}
+function googleLoginPreview(){document.getElementById('authFeedback').textContent='Google sign-in selected. Google OAuth will work after secure backend configuration; no Google account has been accessed.'}
+function emailLoginPreview(){document.getElementById('authFeedback').textContent='Email sign-in selected. Email/password authentication will be enabled after the backend is connected. Do not enter real credentials in this preview.'}
+
+let selectedCoinId='bitcoin', selectedCoinDays=1;
+function openCoinDetail(id){
+ const c=marketData.find(x=>x.id===id); if(!c)return;
+ selectedCoinId=id;
+ document.getElementById('coinTitle').textContent=c.name+' ('+c.symbol.toUpperCase()+')';
+ document.getElementById('chartHeading').textContent=c.symbol.toUpperCase()+' / USD · Candlestick';
+ document.getElementById('coinPrice').textContent=money(c.current_price);
+ const change=c.price_change_percentage_24h||0;
+ document.getElementById('coinChange').textContent=pct(change);
+ document.getElementById('coinChange').className='big '+(change>=0?'green':'red');
+ document.getElementById('coinMarketCap').textContent=money(c.market_cap);
+ document.getElementById('coinVolume').textContent=money(c.total_volume);
+ document.getElementById('coinSymbol').textContent=c.symbol.toUpperCase();
+ document.getElementById('coinRank').textContent=c.market_cap_rank??'—';
+ document.getElementById('coinHigh').textContent=money(c.high_24h);
+ document.getElementById('coinLow').textContent=money(c.low_24h);
+ document.getElementById('coinSupply').textContent=c.circulating_supply?Number(c.circulating_supply).toLocaleString():'—';
+ document.getElementById('coinTotalSupply').textContent=c.total_supply?Number(c.total_supply).toLocaleString():'—';
+ document.querySelectorAll('.chartPeriod').forEach(b=>b.classList.toggle('active',Number(b.dataset.days)===selectedCoinDays));
+ showPage('coin'); loadCandles();
+}
+function changeChartPeriod(days,btn){
+ selectedCoinDays=days;
+ document.querySelectorAll('.chartPeriod').forEach(b=>b.classList.toggle('active',b===btn));
+ loadCandles();
+}
+async function loadCandles(){
+ const holder=document.getElementById('candleChart');
+ if(!holder)return;
+ holder.innerHTML='<div class="empty">Loading public OHLC data…</div>';
+ document.getElementById('chartStatus').textContent='Requesting public historical data…';
+ try{
+  const url=`https://api.coingecko.com/api/v3/coins/${encodeURIComponent(selectedCoinId)}/ohlc?vs_currency=usd&days=${selectedCoinDays}`;
+  const res=await fetch(url,{headers:{accept:'application/json'}});
+  if(!res.ok)throw Error('Market history unavailable (HTTP '+res.status+')');
+  const data=await res.json();
+  if(!Array.isArray(data)||data.length<2)throw Error('Not enough OHLC data returned.');
+  const candles=data.slice(-90).map(v=>({t:v[0],o:Number(v[1]),h:Number(v[2]),l:Number(v[3]),c:Number(v[4])})).filter(v=>[v.o,v.h,v.l,v.c].every(Number.isFinite));
+  if(candles.length<2)throw Error('Historical candle data is incomplete.');
+  const W=900,H=300,L=18,R=78,T=18,B=28, plotW=W-L-R,plotH=H-T-B;
+  const lo=Math.min(...candles.map(x=>x.l)),hi=Math.max(...candles.map(x=>x.h)),pad=(hi-lo)*.08||1,min=lo-pad,max=hi+pad;
+  const y=v=>T+(max-v)/(max-min)*plotH,step=plotW/candles.length,cw=Math.max(3,Math.min(12,step*.58));
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Candlestick chart for ${selectedCoinId}">`;
+  for(let i=0;i<5;i++){const val=min+(max-min)*i/4,yy=y(val);svg+=`<line x1="${L}" y1="${yy}" x2="${W-R+8}" y2="${yy}" stroke="#25364e" stroke-width="1"/><text x="${W-R+13}" y="${yy+4}" fill="#93a3bc" font-size="11">${money(val)}</text>`}
+  candles.forEach((c,i)=>{const x=L+i*step+step/2,up=c.c>=c.o,color=up?'#26d6a0':'#ff6b7b',top=Math.min(y(c.o),y(c.c)),body=Math.max(1.5,Math.abs(y(c.o)-y(c.c)));svg+=`<line x1="${x}" y1="${y(c.h)}" x2="${x}" y2="${y(c.l)}" stroke="${color}" stroke-width="1.4"/><rect x="${x-cw/2}" y="${top}" width="${cw}" height="${body}" fill="${color}" rx="1"/>`});
+  svg+=`<text x="${L}" y="${H-7}" fill="#93a3bc" font-size="11">${new Date(candles[0].t).toLocaleDateString()}</text><text x="${W-R}" y="${H-7}" fill="#93a3bc" font-size="11" text-anchor="end">${new Date(candles[candles.length-1].t).toLocaleDateString()}</text></svg>`;
+  holder.innerHTML=svg;
+  document.getElementById('chartStatus').textContent=`Showing ${candles.length} public OHLC candles for ${selectedCoinId}. Data may be delayed or rate-limited.`;
+ }catch(err){
+  holder.innerHTML='<div class="empty">Candlestick data is currently unavailable. Try another time range or refresh later.</div>';
+  document.getElementById('chartStatus').textContent=err.message+' · No sample prices are substituted.';
+ }
+}
+
+
+let tradeSide='buy',tradeOrderType='limit';
+function getTradeCoin(){const id=document.getElementById('tradePair')?.value||'bitcoin';return marketData.find(c=>c.id===id)}
+function getSpotMarket(){return ({bitcoin:'BTC-USD',ethereum:'ETH-USD',solana:'SOL-USD','matic-network':'POL-USD',binancecoin:'BNB-USD'})[document.getElementById('tradePair')?.value||'bitcoin']}
+function setTradeSide(side){tradeSide=side;document.getElementById('buyTab').classList.toggle('active',side==='buy');document.getElementById('sellTab').classList.toggle('active',side==='sell');document.getElementById('tradePreviewStatus').textContent=(side==='buy'?'Buy':'Sell')+' limit order. Funds are checked and reserved by the server.'}
+function setOrderType(type,btn){if(type!=='limit'){document.getElementById('tradePreviewStatus').textContent='Only limit orders are currently enabled.';return;}tradeOrderType='limit';document.querySelectorAll('#marketOrderTab,#limitOrderTab,#stopOrderTab').forEach(b=>b.classList.toggle('active',b===btn));document.getElementById('tradePriceLabel').textContent='Limit price (USD)';document.getElementById('tradePriceInput').disabled=false;document.getElementById('tradePriceInput').placeholder='Enter limit price';}
+function updateTradePair(){const c=getTradeCoin();if(!c)return;document.getElementById('terminalPair').textContent=c.symbol.toUpperCase()+' / USD';document.getElementById('terminalPrice').textContent=money(c.current_price);document.getElementById('tradePriceInput').value=c.current_price??'';document.getElementById('tradeBtc').textContent=money(c.current_price);calculateTradePreview();loadLiveOrderBook();loadLiveRecentTrades();}
+function calculateTradePreview(){const c=getTradeCoin(),amount=Number(document.getElementById('tradeAmount').value),price=Number(document.getElementById('tradePriceInput').value)||c?.current_price;const qty=amount>0&&price>0?amount/price:null;document.getElementById('tradeQuantity').textContent=qty?qty.toFixed(8)+' '+c.symbol.toUpperCase():'—';document.getElementById('tradeTotal').textContent=amount>0?money(amount):'—'}
+function renderLiveBookRows(rows,side){const target=document.getElementById(side==='sell'?'askRows':'bidRows');if(!target)return;const filtered=(rows||[]).filter(x=>x.side===side).sort((a,b)=>side==='sell'?Number(a.price)-Number(b.price):Number(b.price)-Number(a.price));let cumulative=0;const totals=filtered.map(x=>{cumulative+=Number(x.quantity||0);return {...x,cumulative}});const max=Math.max(0.00000001,...totals.map(x=>x.cumulative));target.innerHTML=totals.map(x=>`<div class="bookRow ${side==='sell'?'ask':'bid'}" style="--fill:${Math.min(100,x.cumulative/max*100)}%"><span>${money(Number(x.price))}</span><span>${Number(x.quantity).toFixed(6)}</span><span>${x.cumulative.toFixed(6)}</span></div>`).join('')||'<div class="empty">No open '+(side==='sell'?'sell':'buy')+' orders</div>';}
+window.loadLiveOrderBook=async function(){const status=document.getElementById('orderBookStatus'),market=getSpotMarket();if(!window.skySupabase||!market)return;try{const {data,error}=await window.skySupabase.rpc('get_spot_order_book',{p_market:market,p_depth:25});if(error)throw error;const rows=data||[];renderLiveBookRows(rows,'sell');renderLiveBookRows(rows,'buy');const bestBid=rows.filter(x=>x.side==='buy').reduce((v,x)=>Math.max(v,Number(x.price)),0);const asks=rows.filter(x=>x.side==='sell').map(x=>Number(x.price));const bestAsk=asks.length?Math.min(...asks):0;document.getElementById('bookMid').textContent=bestBid&&bestAsk?money((bestBid+bestAsk)/2):bestBid?money(bestBid):bestAsk?money(bestAsk):'—';if(status)status.textContent='Live SKY order book · '+market;}catch(e){if(status)status.textContent='Order book unavailable: '+e.message;document.getElementById('askRows').innerHTML='<div class="empty">Live order book is not available.</div>';document.getElementById('bidRows').innerHTML='';}};
+window.loadLiveRecentTrades=async function(){const status=document.getElementById('recentTradesStatus'),market=getSpotMarket();if(!window.skySupabase||!market)return;try{const {data,error}=await window.skySupabase.rpc('get_public_spot_trades',{p_market:market,p_limit:20});if(error)throw error;const rows=(data||[]).map(t=>`<tr><td>${esc(new Date(t.created_at).toLocaleTimeString())}</td><td>${money(Number(t.price))}</td><td>${Number(t.quantity).toFixed(8)}</td><td class="${t.side==='buy'?'green':t.side==='sell'?'red':''}">${esc(String(t.side||'').toUpperCase())}</td></tr>`).join('');document.getElementById('recentTradeRows').innerHTML=rows||'<tr><td colspan="4" class="empty">No completed trades for this pair yet.</td></tr>';if(status)status.textContent='Completed SKY trades · '+market;}catch(e){if(status)status.textContent='Trade feed unavailable: '+e.message;document.getElementById('recentTradeRows').innerHTML='<tr><td colspan="4" class="empty">Completed trade feed unavailable.</td></tr>';}};
+
+function submitSupport(event){event.preventDefault();const name=document.getElementById('supportName').value.trim();const topic=document.getElementById('supportTopic').value;document.getElementById('supportResult').textContent='Preview only: thank you, '+name+'. Your “'+topic+'” request has not been sent or saved.';}
+
+const demoTickets=[
+{id:'DEMO-1001',name:'Sample User A',topic:'Account access',status:'Open',date:'2026-12-01',message:'Unable to access the account preview.'},
+{id:'DEMO-1002',name:'Sample User B',topic:'KYC',status:'In progress',date:'2026-12-02',message:'Question about the KYC preview steps.'},
+{id:'DEMO-1003',name:'Sample User C',topic:'Market data',status:'Resolved',date:'2026-12-02',message:'Asked why a market price was not updating.'}
+];
+function renderTickets(){
+ const q=(document.getElementById('ticketSearch')?.value||'').toLowerCase();
+ const st=document.getElementById('ticketStatus')?.value||'All';
+ const rows=demoTickets.filter(t=>(st==='All'||t.status===st)&&[t.id,t.name,t.topic,t.status].join(' ').toLowerCase().includes(q));
+ const body=rows.map(t=>`<tr><td>${t.id}</td><td>${t.name}</td><td>${t.topic}</td><td><span class="status">${t.status}</span></td><td>${t.date}</td><td><button type="button" onclick="showTicket('${t.id}')">View</button></td></tr>`).join('');
+ document.getElementById('ticketRows').innerHTML=body||'<tr><td colspan="6" class="empty">No matching demo tickets.</td></tr>';
+}
+function showTicket(id){
+ const t=demoTickets.find(x=>x.id===id); if(!t)return;
+ document.getElementById('ticketDetail').innerHTML=`<h3>${t.id} · ${t.topic}</h3><p class="sub">From ${t.name} · ${t.date} · ${t.status}</p><div class="placeholder">${t.message}</div><p class="sub">Sample data only. Replies and status changes are not saved or sent.</p>`;
+}
+function ticketTab(){
+ document.getElementById('adminContent').innerHTML=`<div class="warning"><b>Demo ticket records only.</b> These sample entries are not real customer complaints. No email, message or ticket data is stored.</div>
+ <div class="grid4 section"><div><div class="label">Open</div><div class="big">1</div></div><div><div class="label">In progress</div><div class="big">1</div></div><div><div class="label">Resolved</div><div class="big">1</div></div><div><div class="label">Total demo tickets</div><div class="big">3</div></div></div>
+ <div class="formgrid section"><label>Search tickets<input id="ticketSearch" oninput="renderTickets()" placeholder="Ticket ID, user or topic"></label><label>Filter status<select id="ticketStatus" onchange="renderTickets()"><option>All</option><option>Open</option><option>In progress</option><option>Resolved</option></select></label></div>
+ <div class="tablewrap section"><table><thead><tr><th>TICKET ID</th><th>USER</th><th>TOPIC</th><th>STATUS</th><th>DATE</th><th>ACTION</th></tr></thead><tbody id="ticketRows"></tbody></table></div><div class="card section" id="ticketDetail"><p class="sub">Choose View to inspect a sample ticket.</p></div>`;
+ renderTickets();
+}
+
+function adminTab(k,btn){
+ document.querySelectorAll('.adminNav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ const run=async()=>{
+  try{
+   if(k==='summary')return await loadAdminOverview();
+   if(k==='users')return await loadAdminUsers();
+   if(k==='kyc')return await loadAdminKyc();
+   if(k==='tickets')return await loadAdminTickets();
+   if(k==='announcements'||k==='settings')return await loadAnnouncements();
+   const configs={
+    deposits:{title:'Deposit operations',desc:'Review incoming blockchain transfers after a trusted chain-indexing provider, confirmation policy and reconciliation service are connected.',items:[['Deposit address management','Not connected'],['Blockchain confirmation tracking','Not connected'],['Deposit crediting and ledger reconciliation','Not connected'],['Suspicious transfer review','Not connected']],cols:['REQUEST / TX HASH','CUSTOMER','ASSET / NETWORK','AMOUNT','CONFIRMATIONS','STATUS'],empty:'No deposit records are connected. No deposit addresses are being issued.'},
+    withdrawals:{title:'Withdrawal operations',desc:'Withdrawal review queue design. No customer withdrawal can be requested, approved, signed or broadcast from this build.',items:[['Risk screening and velocity limits','Not connected'],['Address allowlist and cooling period','Not connected'],['Dual-control approval','Not connected'],['Secure signing / broadcast provider','Not connected']],cols:['REQUEST','CUSTOMER','ASSET / NETWORK','DESTINATION','AMOUNT','STATUS'],empty:'No withdrawal requests are connected. No funds can be sent.'},
+    orders:{title:'Order management',desc:'Spot order management interface. The current market screen is public reference data only; it is not an executable order book.',items:[['Order intake and validation','Not connected'],['Matching engine','Not connected'],['Trade settlement and ledger posting','Not connected'],['Cancel / replace and order lifecycle','Not connected']],cols:['ORDER ID','CUSTOMER','PAIR','SIDE','TYPE','QUANTITY','STATUS'],empty:'No real orders exist in this environment.'},
+    assets:{title:'Assets & networks',desc:'Registry and operational controls for supported assets. Network enablement must follow custody, monitoring and security review.',items:[['Ethereum · ETH','Registry configured; wallet service not connected'],['Polygon · POL','Registry configured; wallet service not connected'],['BNB Smart Chain · BNB','Registry configured; wallet service not connected'],['Solana · SOL','Registry configured; wallet service not connected'],['Bitcoin · BTC','Registry configured; wallet service not connected']],cols:['ASSET','NETWORK','DEPOSIT','WITHDRAWAL','STATUS'],empty:'Asset registry metadata is not an operational wallet.'},
+    fees:{title:'Fees & limits',desc:'Administrative fee schedule interface. No fee or transaction limit is published or charged at this stage.',items:[['Spot maker / taker fees','Not configured'],['Deposit fees','Not configured'],['Withdrawal and network fees','Not configured'],['Per-transaction / daily limits','Not configured']],cols:['SERVICE','FEE','MINIMUM','MAXIMUM','EFFECTIVE DATE'],empty:'No fee schedule has been approved or published.'},
+    reports:{title:'Reports & reconciliation',desc:'Reporting workspace for operational, financial, compliance and customer-support reporting.',items:[['Daily ledger reconciliation','Not connected'],['Deposit / withdrawal reconciliation','Not connected'],['Trading volume and fee reports','Not connected'],['KYC and compliance reporting','Not connected']],cols:['REPORT','PERIOD','GENERATED','STATUS'],empty:'Reports become available after the corresponding production data sources are integrated.'},
+    audit:{title:'Audit & security events',desc:'Restricted audit workspace. Admin actions, account security events and financial state changes must be recorded server-side.',items:[['Admin action history','Audit source not connected'],['Authentication and session events','Not connected'],['Wallet and withdrawal events','Not connected'],['Configuration changes','Not connected']],cols:['TIME','ACTOR','EVENT','RESOURCE','RESULT'],empty:'No audit event feed is connected to this interface.'}
+   };
+   const c=configs[k]; if(!c)return;
+   const rows=c.items.map(x=>`<tr><td>${esc(x[0])}</td><td><span class="status">${esc(x[1])}</span></td></tr>`).join('');
+   adminShell(c.title,`<p class="sub">${esc(c.desc)}</p><div class="grid4 section">${c.items.slice(0,4).map(x=>`<div class="card"><div class="label">${esc(x[0])}</div><div class="big" style="font-size:15px">Not active</div><span class="status">Integration pending</span></div>`).join('')}</div><div class="card section"><h3>Module readiness</h3><div class="tablewrap"><table><thead><tr><th>COMPONENT</th><th>STATUS</th></tr></thead><tbody>${rows}</tbody></table></div></div><div class="card section"><h3>Records</h3><div class="tablewrap"><table><thead><tr>${c.cols.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody><tr><td class="empty" colspan="${c.cols.length}">${esc(c.empty)}</td></tr></tbody></table></div></div><div class="warning">This is the completed interface structure only. No fictional customer balances, transactions, approvals or financial records are generated.</div>`);
+  }catch(e){adminError(e)}
+ };
+ run();
+}
+
+const WATCH_KEY='skyCryptoExchangeWatchlistV1';
+function readWatchlist(){try{const raw=localStorage.getItem(WATCH_KEY);const v=raw?JSON.parse(raw):[];return Array.isArray(v)?v.filter(x=>typeof x==='string'):[]}catch(e){return[]}}
+function saveWatchlist(ids){try{localStorage.setItem(WATCH_KEY,JSON.stringify(ids));return true}catch(e){return false}}
+function isWatched(id){return readWatchlist().includes(id)}
+function toggleWatch(id){
+ let ids=readWatchlist();
+ ids=ids.includes(id)?ids.filter(x=>x!==id):[...ids,id];
+ const ok=saveWatchlist(ids);
+ filterMarkets();
+ renderWatchlist();
+ const status=document.getElementById('watchStatus');
+ if(status)status.textContent=ok?'Watchlist updated and saved in this browser.':'Browser storage is unavailable; this change may not persist.';
+}
+function renderWatchlist(){
+ const body=document.getElementById('watchRows');if(!body)return;
+ const ids=readWatchlist();
+ const coins=ids.map(id=>marketData.find(c=>c.id===id)).filter(Boolean);
+ body.innerHTML=coins.length?coins.map(c=>`<tr><td><div class="asset"><span class="coin">${c.symbol.slice(0,1).toUpperCase()}</span>${c.name} <span class="muted">${c.symbol.toUpperCase()}</span></div></td><td>${money(c.current_price)}</td><td class="${(c.price_change_percentage_24h||0)>=0?'green':'red'}">${pct(c.price_change_percentage_24h)}</td><td>${money(c.market_cap)}</td><td><button class="watchBtn saved" onclick="toggleWatch('${c.id}')">★ Remove</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Your watchlist is empty. Add coins from Markets.</td></tr>';
+ const status=document.getElementById('watchStatus');if(status)status.textContent=ids.length+' saved coin(s) · Stored only in this browser.';
+}
+
+function rowHTML(c){const saved=isWatched(c.id);return `<tr class="clickRow" onclick="openCoinDetail('${c.id}')" title="Open ${c.name} details"><td><div class="asset"><span class="coin">${c.symbol.slice(0,1).toUpperCase()}</span>${c.name} <span class="muted">${c.symbol.toUpperCase()}</span></div></td><td>${money(c.current_price)}</td><td class="${(c.price_change_percentage_24h||0)>=0?'green':'red'}">${pct(c.price_change_percentage_24h)}</td><td>${money(c.market_cap)}</td><td class="right">${money(c.total_volume)}</td><td><button class="watchBtn ${saved?'saved':''}" onclick="event.stopPropagation();toggleWatch('${c.id}')" aria-label="${saved?'Remove from':'Add to'} watchlist">${saved?'★ Saved':'☆ Add'}</button></td></tr>`}
+function filterMarkets(){const q=(document.getElementById('marketSearch').value||'').toLowerCase();const a=marketData.filter(c=>c.name.toLowerCase().includes(q)||c.symbol.toLowerCase().includes(q));document.getElementById('allRows').innerHTML=a.map(rowHTML).join('')||'<tr><td colspan="6" class="empty">No matching assets.</td></tr>'}
+
+const ALERT_KEY='skyCryptoExchangePriceAlertsV1';
+function readAlerts(){try{const v=JSON.parse(localStorage.getItem(ALERT_KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function saveAlerts(a){try{localStorage.setItem(ALERT_KEY,JSON.stringify(a));return true}catch(e){return false}}
+function populateAlertCoins(){const sel=document.getElementById('alertCoin');if(!sel)return;const prior=sel.value;sel.innerHTML=marketData.map(c=>`<option value="${c.id}">${c.name} (${c.symbol.toUpperCase()})</option>`).join('');if(marketData.some(c=>c.id===prior))sel.value=prior}
+function addPriceAlert(){const id=document.getElementById('alertCoin').value,condition=document.getElementById('alertCondition').value,target=Number(document.getElementById('alertTarget').value),status=document.getElementById('alertFormStatus');if(!id||!Number.isFinite(target)||target<=0){status.textContent='Choose a coin and enter a target price greater than zero.';return}const c=marketData.find(x=>x.id===id);if(!c){status.textContent='Market data is not loaded yet. Refresh markets and try again.';return}const alerts=readAlerts();alerts.push({id:'A'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),coinId:id,name:c.name,symbol:c.symbol.toUpperCase(),condition,target,triggered:false});const ok=saveAlerts(alerts);status.textContent=ok?'Price alert saved in this browser. It will be checked during market refreshes while the site is open.':'Could not save alert in browser storage.';renderAlerts()}
+function deletePriceAlert(id){saveAlerts(readAlerts().filter(a=>a.id!==id));renderAlerts()}
+function renderAlerts(){const body=document.getElementById('alertRows');if(!body)return;const alerts=readAlerts();body.innerHTML=alerts.length?alerts.map(a=>`<tr><td>${a.name} (${a.symbol})</td><td>${a.condition==='above'?'Above':'Below'}</td><td>${money(a.target)}</td><td class="${a.triggered?'alertTriggered':'alertWaiting'}">${a.triggered?'Triggered':'Waiting'}</td><td><button class="alertAction" onclick="deletePriceAlert('${a.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No price alerts yet.</td></tr>';const status=document.getElementById('alertStatus');if(status)status.textContent=alerts.length+' alert(s) · Stored only in this browser.';const triggered=document.getElementById('triggeredAlerts');if(triggered){const done=alerts.filter(a=>a.triggered);triggered.innerHTML=done.length?done.map(a=>`<div class="statline"><span>${a.name} (${a.symbol}) ${a.condition==='above'?'rose above':'fell below'} ${money(a.target)}</span><b class="green">Triggered</b></div>`).join(''):'No alerts triggered yet.'}}
+function checkPriceAlerts(){const alerts=readAlerts();let changed=false;const messages=[];for(const a of alerts){if(a.triggered)continue;const coin=marketData.find(c=>c.id===a.coinId);if(!coin||!Number.isFinite(Number(coin.current_price)))continue;const hit=a.condition==='above'?coin.current_price>=a.target:coin.current_price<=a.target;if(hit){a.triggered=true;a.triggeredAt=new Date().toISOString();messages.push(`${a.name} (${a.symbol}) ${a.condition==='above'?'reached or exceeded':'fell to or below'} ${money(a.target)} · current ${money(coin.current_price)}`);changed=true}}if(changed){saveAlerts(alerts);renderAlerts();const status=document.getElementById('alertFormStatus');if(status)status.textContent='One or more price alerts were triggered during this market refresh.';window.alert('SKY CRYPTO EXCHANGE · Price Alert\\n\\n'+messages.join('\\n'))}}
+function renderMarketMovers(){const sorted=marketData.filter(c=>Number.isFinite(c.price_change_percentage_24h)).slice().sort((a,b)=>b.price_change_percentage_24h-a.price_change_percentage_24h);const rows=list=>list.length?list.slice(0,5).map(c=>`<tr class="moverRow" onclick="openCoinDetail('${c.id}')"><td>${c.name} <span class="muted">${c.symbol.toUpperCase()}</span></td><td>${money(c.current_price)}</td><td class="${c.price_change_percentage_24h>=0?'green':'red'}">${pct(c.price_change_percentage_24h)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">Market mover data unavailable.</td></tr>';const gain=document.getElementById('gainerRows'),lose=document.getElementById('loserRows');if(gain)gain.innerHTML=rows(sorted.filter(c=>c.price_change_percentage_24h>0));if(lose)lose.innerHTML=rows(sorted.filter(c=>c.price_change_percentage_24h<0).reverse())}
+
+
+
+function refreshAdminPreview(){
+ const demo=readDemo();
+ const set=(id,val)=>{const e=document.getElementById(id);if(e)e.textContent=val};
+ set('adminDemoOrders',String(demo.orders.length));
+ set('adminSampleTickets',String(document.querySelectorAll('#adminTickets tbody tr').length||3));
+ set('adminMarketStatus',marketData&&marketData.length?'Loaded':'Waiting');
+ const body=document.getElementById('adminActivityRows');
+ if(!body)return;
+ const activity=demo.orders.slice(0,12).map(o=>({time:o.time,event:'Demo order',detail:`${o.side.toUpperCase()} ${o.id} · ${Number(o.qty).toFixed(6)} units`,source:'This browser'}));
+ body.innerHTML=activity.length?activity.map(a=>`<tr><td>${new Date(a.time).toLocaleString()}</td><td>${a.event}</td><td>${a.detail}</td><td>${a.source}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">No local demo activity found.</td></tr>';
+}
+
+const DEMO_KEY='skyCryptoExchangePaperPortfolioV1';
+function readDemo(){try{const v=JSON.parse(localStorage.getItem(DEMO_KEY)||'null');if(v&&Number.isFinite(v.cash)&&v.holdings&&Array.isArray(v.orders))return v}catch(e){}return {cash:10000,holdings:{},orders:[]}}
+function saveDemo(v){try{localStorage.setItem(DEMO_KEY,JSON.stringify(v));return true}catch(e){return false}}
+function getDemoPrice(id){const c=marketData.find(x=>x.id===id);return c&&Number.isFinite(Number(c.current_price))?Number(c.current_price):null}
+function simulateDemoOrder(){
+ const id=document.getElementById('tradePair').value,side=tradeSide||'buy',usd=Number(document.getElementById('tradeAmount').value),price=getDemoPrice(id),status=document.getElementById('tradePreviewStatus');
+ if(!price||!Number.isFinite(usd)||usd<=0){status.textContent='Load market data and enter an amount greater than zero.';return}
+ const qty=usd/price,v=readDemo(),held=Number(v.holdings[id]||0);
+ if(side==='buy'){if(usd>v.cash){status.textContent='Not enough demo cash. Reset the demo portfolio to restore the fictional $10,000 starting balance.';return}v.cash-=usd;v.holdings[id]=held+qty}
+ else{if(qty>held){status.textContent='Not enough demo holdings for this simulated sell. Try a smaller USD amount.';return}v.holdings[id]=held-qty;v.cash+=usd}
+ v.orders.unshift({time:new Date().toISOString(),id,side,price,qty,total:usd});
+ if(!saveDemo(v)){status.textContent='Browser storage is unavailable. Demo order was not saved.';return}
+ status.textContent='Demo order completed locally. No real trade or transfer occurred.';
+ document.getElementById('tradeAmount').value='';calculateTradePreview();renderDemoPortfolio();
+}
+function renderDemoPortfolio(){
+ const v=readDemo(),rows=[],assets=Object.entries(v.holdings).filter(([id,q])=>q>0);
+ let assetValue=0;
+ for(const [id,q] of assets){const c=marketData.find(x=>x.id===id),price=getDemoPrice(id);if(!c||price===null)continue;const val=q*price;assetValue+=val;rows.push(`<tr><td>${c.name} (${c.symbol.toUpperCase()})</td><td>${q.toFixed(8)}</td><td>${money(price)}</td><td>${money(val)}</td></tr>`)}
+ const put=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
+ put('demoCash',money(v.cash));put('demoAssetValue',money(assetValue));put('demoPortfolioValue',money(v.cash+assetValue));put('demoOrderCount',String(v.orders.length));
+ const h=document.getElementById('demoHoldingRows');if(h)h.innerHTML=rows.join('')||'<tr><td colspan="4" class="empty">No demo holdings yet. Simulate an order from Trade.</td></tr>';
+ const o=document.getElementById('demoOrderRows');if(o)o.innerHTML=v.orders.length?v.orders.slice(0,100).map(x=>{const c=marketData.find(z=>z.id===x.id);return `<tr><td>${new Date(x.time).toLocaleString()}</td><td>${c?c.symbol.toUpperCase()+'/USD':x.id}</td><td class="${x.side==='buy'?'green':'red'}">${x.side.toUpperCase()} · DEMO</td><td>${money(x.price)}</td><td>${x.qty.toFixed(8)}</td><td>${money(x.total)}</td></tr>`}).join(''):'<tr><td colspan="6" class="empty">No demo orders yet.</td></tr>';
+}
+function resetDemoPortfolio(){if(!window.confirm('Reset your local demo portfolio to $10,000 and clear demo order history?'))return;saveDemo({cash:10000,holdings:{},orders:[]});renderDemoPortfolio()}
+
+async function loadMarkets(){
+ const status=(v,t)=>{for(const id of ['feedStatus','feedText','feedPill']){const el=document.getElementById(id);if(el)el.textContent=v;}const last=document.getElementById('lastUpdated');if(last)last.textContent=t;};
+ try{
+  let data=null,source='CoinGecko';
+  try{const r=await fetch(api,{headers:{accept:'application/json'}});if(!r.ok)throw Error('CoinGecko HTTP '+r.status);data=await r.json();if(!Array.isArray(data)||!data.length)throw Error('CoinGecko returned no market rows');}
+  catch(primary){
+   source='Binance public ticker fallback';
+   const symbols=['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT','ADAUSDT','DOGEUSDT','POLUSDT','LTCUSDT','TRXUSDT'];
+   const r=await fetch('https://api.binance.com/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(symbols)),{headers:{accept:'application/json'}});
+   if(!r.ok)throw Error('Both public market providers unavailable ('+primary.message+'; Binance HTTP '+r.status+')');
+   const rows=await r.json(); if(!Array.isArray(rows)||!rows.length)throw Error('Fallback provider returned no market rows');
+   const names={BTC:['bitcoin','Bitcoin'],ETH:['ethereum','Ethereum'],SOL:['solana','Solana'],BNB:['binancecoin','BNB'],XRP:['ripple','XRP'],ADA:['cardano','Cardano'],DOGE:['dogecoin','Dogecoin'],POL:['polygon-ecosystem-token','POL'],LTC:['litecoin','Litecoin'],TRX:['tron','TRON']};
+   data=rows.map(x=>{const sym=x.symbol.replace(/USDT$/,'');const n=names[sym]||[sym.toLowerCase(),sym];return {id:n[0],symbol:sym.toLowerCase(),name:n[1],current_price:Number(x.lastPrice),price_change_percentage_24h:Number(x.priceChangePercent),high_24h:Number(x.highPrice),low_24h:Number(x.lowPrice),total_volume:Number(x.quoteVolume),market_cap:null,market_cap_rank:null,circulating_supply:null,total_supply:null};});
+  }
+  marketData=data;renderMarketMovers();renderDemoPortfolio();refreshAdminPreview();populateAlertCoins();renderAlerts();checkPriceAlerts();updateTradePair();
+  for(const [id,p,c] of [['bitcoin','btcPrice','btcChange'],['ethereum','ethPrice','ethChange'],['solana','solPrice','solChange']]){const x=data.find(v=>v.id===id);if(x){const pe=document.getElementById(p);if(pe)pe.textContent=money(x.current_price);let e=document.getElementById(c);if(e){e.textContent=pct(x.price_change_percentage_24h)+' in 24h';e.className='label '+(x.price_change_percentage_24h>=0?'green':'red');}}}
+  const btc=data.find(x=>x.id==='bitcoin');if(btc&&document.getElementById('tradeBtc'))document.getElementById('tradeBtc').textContent=money(btc.current_price);
+  const all=document.getElementById('allRows');if(all)all.innerHTML=data.map(rowHTML).join('');renderWatchlist();
+  const top=document.getElementById('topRows');if(top)top.innerHTML=data.slice(0,6).map(c=>`<tr><td>${esc(c.name)} <span class="muted">${esc(c.symbol.toUpperCase())}</span></td><td>${money(c.current_price)}</td><td class="${(c.price_change_percentage_24h||0)>=0?'green':'red'}">${pct(c.price_change_percentage_24h)}</td></tr>`).join('');
+  status('LIVE · '+source,'Updated '+new Date().toLocaleTimeString()+' · '+source);
+ }catch(e){status('OFFLINE','Market data unavailable: '+(e.message||'provider error'));const top=document.getElementById('topRows'),all=document.getElementById('allRows');if(top)top.innerHTML='<tr><td colspan="3" class="empty">Market data providers are unavailable. Try Refresh later.</td></tr>';if(all)all.innerHTML='<tr><td colspan="6" class="empty">Market data providers are unavailable. Try Refresh later.</td></tr>';}
+}
+renderDemoPortfolio();refreshAdminPreview();loadMarkets();setInterval(loadMarkets,60000);
+</script>
+<nav class="bottomNav" aria-label="Quick navigation">
+<button data-page="wallet" aria-label="Wallet"><span class="bottomIcon">▣</span><span>Wallet</span></button>
+<button data-page="portfolio" aria-label="Profit and loss"><span class="bottomIcon">↗</span><span>P&amp;L</span></button>
+<button class="active" data-page="overview" aria-label="Home"><span class="bottomIcon">⌂</span><span>Home</span></button>
+<button data-page="account" aria-label="Login"><span class="bottomIcon">♙</span><span>Login</span></button></nav>
+
+
+
+
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase = createClient('https://bjkypeznhtudsojeqhyoj.supabase.co', 'sb_publishable_MkFbadQ2zmHMqfzgh84I1A_t3O3rg7e');
+let authModeValue = 'login';
+const feedback = (msg, error=false) => {
+ const el=document.getElementById('authFeedback');
+ if(el){el.textContent=msg;el.style.color=error?'#ff9b9b':'#9fb6ff';}
+};
+async function refreshAuthState(){
+ const {data,error}=await supabase.auth.getSession();
+ if(error) feedback('Authentication connection error: '+error.message,true);
+ const session=data?.session;
+ const signBtn=document.querySelector('.headright button');
+ if(signBtn) signBtn.textContent=session?'Account':'Sign in';
+ if(session) feedback('Signed in as '+(session.user.email||'your account')+'.');
+ else feedback('Supabase connected. Sign in or create an account.');
+}
+window.authMode=function(mode){
+ authModeValue=mode;
+ document.getElementById('loginTab').classList.toggle('active',mode==='login');
+ document.getElementById('registerTab').classList.toggle('active',mode==='register');
+ document.getElementById('authTitle').textContent=mode==='login'?'Sign in to your account':'Create your account';
+ document.getElementById('authDescription').textContent=mode==='login'?'Sign in with your email and password.':'Create an account using your email and a strong password.';
+ document.getElementById('googleButtonText').textContent=mode==='login'?'Continue with Google':'Sign up with Google';
+ document.getElementById('emailAuthButton').textContent=mode==='login'?'Continue with Email':'Register with Email';
+ document.getElementById('authPassword').setAttribute('autocomplete',mode==='login'?'current-password':'new-password');
+ feedback(mode==='login'?'Enter your email and password.':'Use a valid email and a password with at least 8 characters.');
+};
+window.emailLoginPreview=async function(){
+ const email=document.getElementById('authEmail').value.trim();
+ const password=document.getElementById('authPassword').value;
+ if(!email||!password){feedback('Please enter both email and password.',true);return;}
+ if(authModeValue==='register'&&password.length<8){feedback('Use a password with at least 8 characters.',true);return;}
+ const btn=document.getElementById('emailAuthButton');btn.disabled=true;
+ try{
+  if(authModeValue==='register'){
+   const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.href}});
+   if(error) throw error;
+   feedback(data.session?'Account created and signed in.':'Registration received. Check your email to confirm your account.');
+  }else{
+   const {data,error}=await supabase.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   feedback('Signed in successfully as '+data.user.email+'.');
+  }
+  await supabase.auth.onAuthStateChange((event,session)=>{
+ if(event==='PASSWORD_RECOVERY') feedback('Password reset link verified. Sign in and use Security Center to set your new password.');
+});
+refreshAuthState();
+ }catch(e){feedback(e.message||'Authentication failed.',true);}
+ finally{btn.disabled=false;}
+};
+window.googleLoginPreview=async function(){
+ try{
+  const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.href}});
+  if(error) throw error;
+ }catch(e){feedback(e.message||'Google sign-in failed. Enable Google provider in Supabase.',true);}
+};
+window.authActionPreview=async function(action){
+ if(action==='forgot'||action==='reset'){
+  const email=document.getElementById('authEmail').value.trim();
+  if(!email){feedback('Enter your email address first.',true);return;}
+  try{
+   const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.href});
+   if(error) throw error;
+   feedback('Password reset email requested. Check inbox and spam folder.');
+  }catch(e){feedback(e.message||'Could not request password reset.',true);}
+ }else if(action==='verify'||action==='resend'){
+  const email=document.getElementById('authEmail').value.trim();
+  if(!email){feedback('Enter your email address first.',true);return;}
+  try{
+   const {error}=await supabase.auth.resend({type:'signup',email,options:{emailRedirectTo:window.location.href}});
+   if(error) throw error;
+   feedback('Confirmation email requested. Check inbox and spam folder.');
+  }catch(e){feedback(e.message||'Could not resend confirmation email.',true);}
+ }
+};
+window.skySignOut=async function(){
+ const {error}=await supabase.auth.signOut();
+ if(error) feedback(error.message,true); else feedback('You have signed out.');
+ await supabase.auth.onAuthStateChange((event,session)=>{
+ if(event==='PASSWORD_RECOVERY') feedback('Password reset link verified. Sign in and use Security Center to set your new password.');
+});
+refreshAuthState();
+};
+supabase.auth.onAuthStateChange((_event,session)=>{
+ const signBtn=document.querySelector('.headright button');
+ if(signBtn) signBtn.textContent=session?'Account':'Sign in';
+});
+supabase.auth.onAuthStateChange((event,session)=>{
+ if(event==='PASSWORD_RECOVERY') feedback('Password reset link verified. Sign in and use Security Center to set your new password.');
+});
+refreshAuthState();
+</script>
+
+
+<script type="module">
+import { createClient as createSkyClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const sky = createSkyClient('https://bjkypeznhtudsojeqhyoj.supabase.co','sb_publishable_MkFbadQ2zmHMqfzgh84I1A_t3O3rg7e');
+window.skySupabase = sky;
+window.addEventListener('load',()=>{if(document.getElementById('tradePair')){loadLiveOrderBook();loadLiveRecentTrades();}});
+setInterval(()=>{if(document.visibilityState==='visible'&&document.getElementById('tradePair')){loadLiveOrderBook();loadLiveRecentTrades();}},3000);
+const SKY_ADMIN_EMAIL = 'skyhelpsupport.in@gmail.com';
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg = (el, text, bad=false) => { if(el){el.textContent=text;el.style.color=bad?'#ff9b9b':'#9fb6ff';} };
+async function currentUser(){ const {data,error}=await sky.auth.getUser(); if(error) throw error; return data.user; }
+window.submitSpotLimitOrder=async function(){
+ const status=document.getElementById('tradePreviewStatus');
+ try{
+  const user=await currentUser(); if(!user) throw new Error('Please sign in first.');
+  if(tradeOrderType!=='limit') throw new Error('Only Limit orders are enabled.');
+  const coin=getTradeCoin(); if(!coin) throw new Error('Select a supported market.');
+  const market=getSpotMarket();
+  if(!market) throw new Error('This market is not enabled in the matching engine.');
+  const price=Number(document.getElementById('tradePriceInput').value);
+  const quoteAmount=Number(document.getElementById('tradeAmount').value);
+  if(!(price>0&&quoteAmount>0)) throw new Error('Enter a valid limit price and order amount.');
+  const quantity=quoteAmount/price;
+  const {data,error}=await sky.rpc('place_spot_limit_order',{p_market:market,p_side:tradeSide,p_price:price,p_quantity:quantity});
+  if(error) throw error;
+  status.textContent=`Order accepted by matching engine: ${data.order_id}. Status: ${data.status}. Fills: ${data.fills}.`;
+  await loadMySpotOrders(); await loadLiveOrderBook(); await loadLiveRecentTrades();
+ }catch(e){status.textContent=e.message||'Order submission failed.';status.style.color='#ff9b9b';}
+};
+window.loadMySpotOrders=async function(){
+ const status=document.getElementById('tradePreviewStatus');
+ try{const {data,error}=await sky.from('spot_orders').select('id,market,side,price,quantity,remaining,status,created_at').order('created_at',{ascending:false}).limit(20);if(error)throw error;
+ const rows=(data||[]).map(o=>`<tr><td>${esc(o.market)}</td><td>${esc(o.side)}</td><td>${Number(o.price).toLocaleString()}</td><td>${Number(o.quantity).toFixed(8)}</td><td>${esc(o.status)}</td><td>${esc(new Date(o.created_at).toLocaleString())}</td></tr>`).join('');
+ const target=document.getElementById('mySpotOrderRows');if(target)target.innerHTML=rows||'<tr><td colspan="6" class="empty">No orders found.</td></tr>';
+ }catch(e){if(status)status.textContent=e.message||'Could not load orders.';}
+};
+
+async function requireSkyAdmin(){
+ const user=await currentUser();
+ if(!user) throw new Error('Please sign in with the administrator account first.');
+ if((user.email||'').toLowerCase()!==SKY_ADMIN_EMAIL) throw new Error('This account is not the configured administrator email.');
+ const {data,error}=await sky.rpc('is_sky_admin');
+ if(error) throw new Error('Admin authorization check failed: '+error.message);
+ if(data!==true) throw new Error('Admin access denied by Supabase. Verify the admin SQL function and email confirmation.');
+ return user;
+}
+function adminShell(title,inner){const root=document.getElementById('adminContent');root.innerHTML=`<div class="row"><h2>${esc(title)}</h2><span class="badge">Verified admin session</span></div>${inner}`;}
+function adminError(e){adminShell('Admin access unavailable',`<div class="warning">${esc(e.message||'Could not load admin data.')}</div><p class="sub">Sign in with ${SKY_ADMIN_EMAIL}, verify the email address, and confirm the Supabase admin authorization function and RLS policies.</p><button class="primary" onclick="showPage('account')">Open sign in</button>`);}
+async function loadAdminOverview(){
+ const user=await requireSkyAdmin();
+ const {data,error}=await sky.rpc('get_sky_admin_stats'); if(error) throw error;
+ const d=data||{};
+ adminShell('Admin overview',`
+ <div class="grid4 section">
+  <div class="card"><div class="label">Registered users</div><div class="big">${esc(d.total_users??'—')}</div></div>
+  <div class="card"><div class="label">Support tickets</div><div class="big">${esc(d.total_support_tickets??'—')}</div></div>
+  <div class="card"><div class="label">Open tickets</div><div class="big">${esc(d.open_support_tickets??'—')}</div></div>
+  <div class="card"><div class="label">Demo orders</div><div class="big">${esc(d.total_demo_orders??'—')}</div></div>
+ </div>
+ <div class="warning">Signed in as ${esc(user.email)}. Market feed is public data; demo orders are fictional and do not represent real trades or customer funds.</div>
+ <div class="row section"><button class="secondary" onclick="adminTab('users',document.querySelector('.adminNav button:nth-child(2)'))">View users</button><button class="secondary" onclick="adminTab('tickets',document.querySelector('.adminNav button:nth-child(4)'))">Manage tickets</button><button class="secondary" onclick="adminTab('settings',document.querySelector('.adminNav button:nth-child(12)'))">Announcements</button></div>`);
+}
+async function loadAdminUsers(){
+ await requireSkyAdmin();
+ const {data,error}=await sky.rpc('get_sky_admin_users',{p_limit:100,p_offset:0}); if(error) throw error;
+ adminShell('User management',`<p class="sub">Latest 100 accounts. Sensitive identity documents and KYC data are not exposed here.</p>
+ <div class="tablewrap section"><table><thead><tr><th>USER ID</th><th>EMAIL</th><th>CREATED</th><th>EMAIL VERIFIED</th><th>LAST SIGN IN</th></tr></thead><tbody>
+ ${(data||[]).map(u=>`<tr><td>${esc(u.user_id)}</td><td>${esc(u.user_email)}</td><td>${esc(u.created_at?new Date(u.created_at).toLocaleString():'—')}</td><td>${u.email_verified?'Yes':'No'}</td><td>${esc(u.last_sign_in?new Date(u.last_sign_in).toLocaleString():'—')}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No users found.</td></tr>'}
+ </tbody></table></div>`);
+}
+async function loadAdminTickets(){
+ await requireSkyAdmin();
+ const {data,error}=await sky.from('support_tickets').select('id,user_id,subject,message,status,created_at,updated_at').order('created_at',{ascending:false}).limit(100);
+ if(error) throw error;
+ adminShell('Support ticket management',`<div class="tablewrap section"><table><thead><tr><th>CREATED</th><th>SUBJECT</th><th>USER ID</th><th>STATUS</th><th>MESSAGE</th><th>CONVERSATION</th><th>UPDATE</th></tr></thead><tbody>
+ ${(data||[]).map(t=>`<tr><td>${esc(new Date(t.created_at).toLocaleString())}</td><td>${esc(t.subject)}</td><td>${esc(t.user_id)}</td><td>${esc(t.status)}</td><td>${esc(t.message.slice(0,180))}</td><td><button class="secondary" onclick="adminOpenTicket('${esc(t.id)}','${esc(t.subject)}')">Open / Reply</button></td><td><select id="ticket-${esc(t.id)}"><option value="open" ${t.status==='open'?'selected':''}>Open</option><option value="in_progress" ${t.status==='in_progress'?'selected':''}>In progress</option><option value="resolved" ${t.status==='resolved'?'selected':''}>Resolved</option><option value="closed" ${t.status==='closed'?'selected':''}>Closed</option></select><button class="secondary full" onclick="skyUpdateTicket('${esc(t.id)}')">Save status</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No support tickets found.</td></tr>'}
+ </tbody></table></div><div id="adminTicketConversation" class="card section" hidden><h3 id="adminTicketConversationTitle">Ticket conversation</h3><div id="adminTicketMessages"></div><label>Admin reply</label><textarea id="adminTicketReplyText" rows="3" maxlength="5000"></textarea><button class="primary" onclick="adminSendTicketReply()">Send reply</button><p id="adminTicketReplyFeedback" class="sub"></p></div><p id="adminTicketFeedback" class="sub"></p>`);
+}
+async function loadAnnouncements(){
+ await requireSkyAdmin();
+ const {data,error}=await sky.from('admin_announcements').select('id,title,message,is_published,created_at').order('created_at',{ascending:false}).limit(50);
+ if(error) throw error;
+ adminShell('Announcements',`<div class="card section"><h3>Create announcement</h3><label>Title</label><input id="skyAnnouncementTitle" maxlength="150" placeholder="Announcement title"><label>Message</label><textarea id="skyAnnouncementMessage" rows="4" maxlength="5000" placeholder="Write an update for users"></textarea><button class="primary full" onclick="skyCreateAnnouncement()">Save as draft</button><p id="announcementFeedback" class="sub"></p></div>
+ <div class="section"><h3>Existing announcements</h3><div class="tablewrap"><table><thead><tr><th>TITLE</th><th>STATUS</th><th>CREATED</th><th>ACTION</th></tr></thead><tbody>
+ ${(data||[]).map(a=>`<tr><td>${esc(a.title)}</td><td>${a.is_published?'Published':'Draft'}</td><td>${esc(new Date(a.created_at).toLocaleString())}</td><td>${a.is_published?'—':`<button class="secondary" onclick="skyPublishAnnouncement('${esc(a.id)}')">Publish</button>`}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No announcements yet.</td></tr>'}
+ </tbody></table></div></div>`);
+}
+let activeAdminTicketId = null;
+window.adminOpenTicket=async function(id,subject){
+ try{
+  await requireSkyAdmin(); activeAdminTicketId=id;
+  document.getElementById('adminTicketConversation').hidden=false;
+  document.getElementById('adminTicketConversationTitle').textContent='Ticket: '+subject;
+  const {data,error}=await sky.from('support_ticket_messages').select('id,sender_role,message,created_at').eq('ticket_id',id).order('created_at',{ascending:true});
+  if(error) throw error;
+  document.getElementById('adminTicketMessages').innerHTML=(data||[]).map(m=>`<div class="card section"><b>${m.sender_role==='admin'?'SKY Support':'Customer'}</b><p>${esc(m.message).replace(/\n/g,'<br>')}</p><small>${esc(new Date(m.created_at).toLocaleString())}</small></div>`).join('')||'No replies yet.';
+ }catch(e){msg(document.getElementById('adminTicketFeedback'),e.message,true);}
+};
+window.adminSendTicketReply=async function(){
+ const out=document.getElementById('adminTicketReplyFeedback');
+ try{
+  const admin=await requireSkyAdmin(); if(!activeAdminTicketId) throw new Error('Open a ticket first.');
+  const message=document.getElementById('adminTicketReplyText').value.trim(); if(message.length<2) throw new Error('Enter a reply.');
+  const {error}=await sky.from('support_ticket_messages').insert({ticket_id:activeAdminTicketId,user_id:admin.id,sender_role:'admin',message});
+  if(error) throw error;
+  document.getElementById('adminTicketReplyText').value=''; msg(out,'Reply sent to customer.');
+  await window.adminOpenTicket(activeAdminTicketId,document.getElementById('adminTicketConversationTitle').textContent.replace('Ticket: ',''));
+ }catch(e){msg(out,e.message,true);}
+};
+window.skyUpdateTicket=async id=>{
+ const status=document.getElementById('ticket-'+id)?.value;
+ const out=document.getElementById('adminTicketFeedback');
+ try{await requireSkyAdmin();const {error}=await sky.from('support_tickets').update({status}).eq('id',id);if(error)throw error;msg(out,'Ticket status updated.');}
+ catch(e){msg(out,e.message,true);}
+};
+window.skyCreateAnnouncement=async()=>{
+ const out=document.getElementById('announcementFeedback');
+ try{const user=await requireSkyAdmin();const title=document.getElementById('skyAnnouncementTitle').value.trim();const message=document.getElementById('skyAnnouncementMessage').value.trim();if(title.length<3||message.length<3)throw new Error('Enter a title and message.');const {error}=await sky.from('admin_announcements').insert({title,message,created_by:user.id,is_published:false});if(error)throw error;msg(out,'Draft saved.');await loadAnnouncements();}
+ catch(e){msg(out,e.message,true);}
+};
+window.skyPublishAnnouncement=async id=>{
+ try{await requireSkyAdmin();const {data,error}=await sky.rpc('publish_sky_announcement',{p_announcement_id:id});if(error)throw error;window.alert('Announcement published. In-app notifications created for '+data+' accounts.');await loadAnnouncements();}
+ catch(e){window.alert(e.message);}
+};
+window.adminTab=async function(k,btn){
+ document.querySelectorAll('.sideNav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');
+ adminShell('Checking administrator access','<div class="placeholder">Verifying your Supabase session…</div>');
+ try{
+  if(k==='summary') await loadAdminOverview();
+  else if(k==='users') await loadAdminUsers();
+  else if(k==='kyc') await loadAdminKyc();
+  else if(k==='tickets') await loadAdminTickets();
+  else if(k==='announcements'||k==='settings') await loadAnnouncements();
+  else if(k==='withdrawals') await loadAdminWithdrawals();
+  else if(k==='deposits') await loadAdminOperations('deposits');
+  else if(k==='orders') await loadAdminOperations('orders');
+  else if(k==='assets') await loadAdminOperations('assets');
+  else if(k==='fees') await loadAdminOperations('fees');
+  else if(k==='reports') await loadAdminOperations('reports');
+  else if(k==='audit') await loadAdminOperations('audit');
+  else {await requireSkyAdmin();adminShell('Admin section',`<div class="warning">This service is not activated.</div>`);}
+ }catch(e){adminError(e);}
+};
+async function loadAdminKyc(){
+ await requireSkyAdmin();
+ const {data,error}=await sky.from('kyc_applications').select('id,user_id,legal_name,country_code,document_type,status,rejection_reason,created_at,reviewed_at').order('created_at',{ascending:false}).limit(100);
+ if(error) throw error;
+ const rows=(data||[]).map(a=>`<tr><td>${esc(new Date(a.created_at).toLocaleString())}</td><td>${esc(a.legal_name)}</td><td>${esc(a.country_code)}</td><td>${esc(a.document_type)}</td><td>${esc(a.status)}</td><td>${esc(a.user_id)}</td><td>${a.status==='pending'||a.status==='under_review'?`<button class="secondary" onclick="reviewSkyKyc('${esc(a.id)}','approved')">Approve</button><button class="secondary" onclick="reviewSkyKyc('${esc(a.id)}','rejected')">Reject</button>`:'—'}</td></tr>`).join('');
+ adminShell('KYC application review',`<div class="row section"><p class="sub">Basic application details only. No identity documents are stored in this table.</p><button class="secondary" onclick="adminTab('kyc',document.querySelector('.adminNav button:nth-child(3)'))">Refresh</button></div><div class="tablewrap section"><table><thead><tr><th>SUBMITTED</th><th>LEGAL NAME</th><th>COUNTRY</th><th>DOCUMENT TYPE</th><th>STATUS</th><th>USER ID</th><th>REVIEW</th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">No KYC applications found.</td></tr>'}</tbody></table></div><div id="adminKycFeedback" class="sub" aria-live="polite"></div><div class="warning">Approve only after completing the required identity and compliance checks through an approved secure verification process. This page alone does not verify identity.</div>`);
+}
+window.reviewSkyKyc=async function(id,status){
+ try{
+  await requireSkyAdmin();
+  let reason=null;
+  if(status==='rejected'){reason=window.prompt('Enter the rejection reason (at least 5 characters):');if(reason===null)return;if(reason.trim().length<5)throw new Error('Rejection reason must be at least 5 characters.');}
+  if(!window.confirm(`Confirm ${status} for this KYC application?`))return;
+  const {data,error}=await sky.rpc('review_kyc_application',{p_application_id:id,p_new_status:status,p_rejection_reason:reason});
+  if(error)throw error;
+  await loadAdminKyc();
+  const out=document.getElementById('adminKycFeedback');msg(out,'KYC application '+status+'.');
+ }catch(e){const out=document.getElementById('adminKycFeedback');if(out)msg(out,e.message,true);else window.alert(e.message);}
+};
+window.submitSkyKyc=async function(ev){
+ ev.preventDefault();const out=document.getElementById('kycSubmitFeedback');
+ try{
+  const user=await currentUser();if(!user)throw new Error('Please sign in before submitting KYC.');
+  const legal_name=document.getElementById('kycLegalName').value.trim();
+  const country_code=document.getElementById('kycCountry').value;
+  const document_type=document.getElementById('kycDocumentType').value;
+  if(legal_name.length<2)throw new Error('Enter your full legal name.');
+  const {data:existing,error:lookupError}=await sky.from('kyc_applications').select('id,status').eq('user_id',user.id).in('status',['pending','under_review','approved']).limit(1);
+  if(lookupError)throw lookupError;
+  if(existing?.length)throw new Error('You already have an application that is pending, under review, or approved.');
+  const {error}=await sky.from('kyc_applications').insert({user_id:user.id,legal_name,country_code,document_type,status:'pending'});
+  if(error)throw error;
+  document.getElementById('kycForm').reset();msg(out,'KYC application submitted. Track its status below.');await loadMyKyc();
+ }catch(e){msg(out,e.message||'Could not submit KYC.',true);}
+};
+window.loadMyKyc=async function(){
+ const root=document.getElementById('myKycApplications');if(!root)return;
+ try{
+  const user=await currentUser();if(!user)throw new Error('Please sign in to view your KYC applications.');
+  const {data,error}=await sky.from('kyc_applications').select('id,legal_name,country_code,document_type,status,rejection_reason,created_at,reviewed_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20);
+  if(error)throw error;
+  root.innerHTML=(data||[]).length?data.map(a=>`<div class="card section"><div class="row"><b>${esc(a.legal_name)}</b><span class="status">${esc(a.status)}</span></div><p class="sub">${esc(a.country_code)} · ${esc(a.document_type)} · ${esc(new Date(a.created_at).toLocaleString())}</p>${a.rejection_reason?`<p class="sub">Reason: ${esc(a.rejection_reason)}</p>`:''}</div>`).join(''):'No KYC application submitted yet.';
+  const st=document.getElementById('kycFormStatus');if(st)st.textContent=(data||[]).some(a=>['pending','under_review','approved'].includes(a.status))?'Application on record':'Ready to submit';
+ }catch(e){root.textContent=e.message||'Could not load KYC status.';const st=document.getElementById('kycFormStatus');if(st)st.textContent='Sign in required';}
+};
+let activeSupportTicketId = null;
+let supportRealtimeChannel = null;
+window.loadMySupportTickets = async function(){
+ const root=document.getElementById('mySupportTickets');
+ try{
+  const user=await currentUser(); if(!user) throw new Error('Please sign in to view your tickets.');
+  const {data,error}=await sky.from('support_tickets').select('id,subject,status,created_at,updated_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(50);
+  if(error) throw error;
+  root.innerHTML=(data||[]).length ? data.map(t=>`<div class="statline"><span><b>${esc(t.subject)}</b><br><small>${esc(new Date(t.created_at).toLocaleString())} · ${esc(t.status)}</small></span><button class="secondary" type="button" onclick="openSupportConversation('${esc(t.id)}','${esc(t.subject)}')">Open</button></div>`).join('') : 'No support tickets yet.';
+ }catch(e){root.textContent=e.message||'Could not load tickets.';}
+};
+window.openSupportConversation=async function(id,subject){
+ const user=await currentUser(); if(!user) return;
+ const {data:ticket,error:ticketError}=await sky.from('support_tickets').select('id').eq('id',id).eq('user_id',user.id).maybeSingle();
+ if(ticketError||!ticket) { msg(document.getElementById('supportReplyFeedback'),'Ticket not found or access denied.',true); return; }
+ activeSupportTicketId=id;
+ if(supportRealtimeChannel){sky.removeChannel(supportRealtimeChannel);supportRealtimeChannel=null;}
+ supportRealtimeChannel=sky.channel('support-chat-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'support_ticket_messages',filter:'ticket_id=eq.'+id},()=>renderSupportMessages()).subscribe();
+ document.getElementById('supportConversation').hidden=false;
+ document.getElementById('supportConversationTitle').textContent='Ticket: '+subject;
+ await renderSupportMessages();
+};
+async function renderSupportMessages(){
+ const box=document.getElementById('supportMessages');
+ const {data,error}=await sky.from('support_ticket_messages').select('id,sender_role,message,created_at').eq('ticket_id',activeSupportTicketId).order('created_at',{ascending:true});
+ if(error){box.textContent='Conversation unavailable: '+error.message;return;}
+ box.innerHTML=(data||[]).map(m=>`<div class="card section"><b>${m.sender_role==='admin'?'SKY Support':'You'}</b><p>${esc(m.message).replace(/\n/g,'<br>')}</p><small>${esc(new Date(m.created_at).toLocaleString())}</small></div>`).join('')||'No replies yet. Your original ticket message is visible in the ticket record.';
+}
+window.sendSupportReply=async function(){
+ const out=document.getElementById('supportReplyFeedback');
+ try{
+  const user=await currentUser(); if(!user) throw new Error('Please sign in first.');
+  if(!activeSupportTicketId) throw new Error('Open a ticket first.');
+  const message=document.getElementById('supportReplyText').value.trim();
+  if(message.length<2) throw new Error('Enter a reply.');
+  const {error}=await sky.from('support_ticket_messages').insert({ticket_id:activeSupportTicketId,user_id:user.id,sender_role:'customer',message});
+  if(error) throw error;
+  document.getElementById('supportReplyText').value='';
+  msg(out,'Reply sent.'); await renderSupportMessages();
+ }catch(e){msg(out,e.message||'Could not send reply.',true);}
+};
+
+window.submitSupport=async function(ev){
+ ev.preventDefault();const out=document.getElementById('supportResult');
+ try{
+  const user=await currentUser();if(!user)throw new Error('Please sign in before submitting a support ticket.');
+  const subject=document.getElementById('supportTopic').value;
+  const message=document.getElementById('supportMessage').value.trim();
+  if(!subject||message.length<10)throw new Error('Choose a topic and enter at least 10 characters.');
+  const {data,error}=await sky.from('support_tickets').insert({user_id:user.id,subject,message}).select('id').single();
+  if(error)throw error;
+  document.getElementById('supportForm').reset();
+  msg(out,'Support ticket submitted. Ticket ID: '+data.id);
+  await loadMySupportTickets();
+ }catch(e){msg(out,e.message,true);}
+};
+async function updateSupportUser(){
+ try{const user=await currentUser();if(user){const name=document.getElementById('supportName'),email=document.getElementById('supportEmail');if(name&&!name.value)name.value=user.user_metadata?.full_name||'';if(email)email.value=user.email||'';}}
+ catch(e){}
+}
+const originalShowPage=window.showPage;
+window.showPage=function(id){originalShowPage(id);if(id==='admin')window.adminTab('summary',document.querySelector('.adminNav button'));if(id==='support'){updateSupportUser();loadMySupportTickets();}if(id==='profile')loadSkyProfile();if(id==='kyc')loadMyKyc();if(id==='notifications')loadSkyNotifications();if(id==='security')loadSkySecurity();if(id==='wallet'||id==='portfolio')loadSkyPortfolio();};
+sky.auth.onAuthStateChange((_event,session)=>{if(session&&document.getElementById('admin')?.classList.contains('active'))window.adminTab('summary',document.querySelector('.adminNav button'));});
+async function loadSkyProfile(){
+ const status=document.getElementById('profileStatus');
+ const feedback=document.getElementById('profileFeedback');
+ try{
+  const user=await currentUser();
+  if(!user){if(status)status.textContent='Sign in required';msg(feedback,'Please sign in to view your profile.',true);return;}
+  const email=document.getElementById('profileEmail');
+  const name=document.getElementById('profileDisplayName');
+  const emailStatus=document.getElementById('profileEmailStatus');
+  if(email)email.value=user.email||'';
+  if(emailStatus)emailStatus.textContent=user.email_confirmed_at?'Verified':'Not verified';
+  const {data,error}=await sky.from('profiles').select('display_name').eq('id',user.id).maybeSingle();
+  if(error)throw error;
+  if(name)name.value=data?.display_name||user.user_metadata?.full_name||'';
+  if(status)status.textContent='Connected';
+  msg(feedback,'Profile loaded from your account.');
+ }catch(e){if(status)status.textContent='Unavailable';msg(feedback,e.message||'Could not load profile.',true);}
+}
+window.saveSkyProfile=async function(){
+ const button=document.getElementById('saveProfileButton');
+ const feedback=document.getElementById('profileFeedback');
+ try{
+  const user=await currentUser();
+  if(!user)throw new Error('Please sign in first.');
+  const display_name=document.getElementById('profileDisplayName').value.trim();
+  if(display_name.length<2||display_name.length>80)throw new Error('Name must be between 2 and 80 characters.');
+  button.disabled=true;
+  const {error}=await sky.from('profiles').upsert({id:user.id,display_name,updated_at:new Date().toISOString()},{onConflict:'id'});
+  if(error)throw error;
+  msg(feedback,'Profile saved successfully.');
+ }catch(e){msg(feedback,e.message||'Could not save profile.',true);}
+ finally{if(button)button.disabled=false;}
+};
+window.skyAdminEmail=SKY_ADMIN_EMAIL;
+
+window.loadSkyNotifications=async function(){
+ const root=document.getElementById('skyNotificationsList'); if(!root)return;
+ try{
+  const user=await currentUser(); if(!user)throw new Error('Please sign in to view notifications.');
+  const {data,error}=await sky.from('user_notifications').select('id,title,message,read_at,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(50);
+  if(error)throw error;
+  root.innerHTML=(data||[]).length?(data||[]).map(n=>`<article class="card section"><div class="row"><b>${esc(n.title)}</b><span class="status">${n.read_at?'Read':'New'}</span></div><p>${esc(n.message).replace(/\n/g,'<br>')}</p><small class="muted">${esc(new Date(n.created_at).toLocaleString())}</small>${n.read_at?'':`<button class="secondary full" onclick="markSkyNotificationRead('${esc(n.id)}')">Mark as read</button>`}</article>`).join(''):'No notifications yet.';
+ }catch(e){root.textContent=e.message||'Could not load notifications.';}
+};
+window.markSkyNotificationRead=async function(id){
+ try{const user=await currentUser();if(!user)throw new Error('Sign in required.');const {error}=await sky.from('user_notifications').update({read_at:new Date().toISOString()}).eq('id',id).eq('user_id',user.id);if(error)throw error;await loadSkyNotifications();}
+ catch(e){window.alert(e.message||'Could not update notification.');}
+};
+
+updateSupportUser();
+
+window.toggleWithdrawalMethod=function(){
+ const m=document.getElementById('withdrawMethod')?.value;
+ for(const [id,on] of [['withdrawBankFields',m==='bank'],['withdrawUpiFields',m==='upi'],['withdrawCryptoFields',m==='crypto'],['withdrawCryptoAssetFields',m==='crypto']]){const e=document.getElementById(id);if(e)e.hidden=!on;}
+ const label=document.getElementById('withdrawAmountLabel'); if(label)label.textContent=m==='crypto'?'Amount (crypto asset)':'Amount (INR)';
+ const amount=document.getElementById('withdrawAmount'); if(amount){amount.step=m==='crypto'?'any':'0.01';amount.min=m==='crypto'?'0.00000001':'0.01';}
+};
+window.loadMyPayoutHistory=async function(){
+ const root=document.getElementById('myPayoutHistory'); if(!root)return;
+ try{const user=await currentUser();if(!user)throw new Error('Please sign in to view requests.');
+  const {data,error}=await sky.rpc('get_customer_payout_requests',{p_limit:50,p_offset:0});if(error)throw error;
+  root.innerHTML=(data||[]).length?(data||[]).map(r=>`<div class="statline"><span><b>${esc(r.method==='bank'?'Bank transfer':r.method==='upi'?'UPI transfer':'Crypto withdrawal')}</b><br><small>${esc(r.amount)} ${esc(r.asset)} · ${esc(new Date(r.created_at).toLocaleString())}</small></span><span class="status">${esc(r.status)}</span></div>`).join(''):'No withdrawal requests yet.';
+ }catch(e){root.textContent=e.message||'Could not load payout history.';}
+};
+document.addEventListener('DOMContentLoaded',()=>{
+ const form=document.getElementById('withdrawalRequestForm'); if(!form)return; window.toggleWithdrawalMethod();
+ form.addEventListener('submit',async ev=>{
+  ev.preventDefault(); const out=document.getElementById('withdrawalRequestFeedback');
+  const set=(t,bad=true)=>{out.textContent=t;out.style.color=bad?'#ffb0b0':'#9fb6ff';};
+  const method=document.getElementById('withdrawMethod').value, amount=Number(document.getElementById('withdrawAmount').value);
+  if(!method||!Number.isFinite(amount)||amount<=0){set('Choose a method and enter a valid amount.');return;}
+  let details={},asset='INR';
+  if(method==='bank'){
+   details={account_holder:document.getElementById('withdrawBankName').value.trim(),account_number:document.getElementById('withdrawAccountNumber').value.trim(),ifsc:document.getElementById('withdrawIfsc').value.trim().toUpperCase()};
+   if(!details.account_holder||!/^[0-9]{6,34}$/.test(details.account_number)||!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(details.ifsc)){set('Enter a valid account holder name, account number and IFSC.');return;}
+  }else if(method==='upi'){
+   details={upi_id:document.getElementById('withdrawUpiId').value.trim()};
+   if(!/^[\w.-]{2,256}@[\w.-]{2,64}$/.test(details.upi_id)){set('Enter a valid UPI ID.');return;}
+  }else{
+   asset=document.getElementById('withdrawAsset').value;
+   details={network:document.getElementById('withdrawNetwork').value,destination_address:document.getElementById('withdrawAddress').value.trim()};
+   if(!asset||!details.network||details.destination_address.length<10){set('Choose crypto asset/network and enter the destination address.');return;}
+  }
+  if(!window.skySupabase){set('Secure account service unavailable. No request was submitted.');return;}
+  try{
+   const {data:{session}}=await window.skySupabase.auth.getSession(); if(!session){set('Please sign in before requesting a withdrawal. No request was submitted.');return;}
+   const {data,error}=await window.skySupabase.functions.invoke('create-payout-request',{body:{method,asset,amount,destination:details}});
+   if(error)throw error; if(!data?.request_id)throw new Error(data?.error||'Payout request was not recorded.');
+   set('Request received for review. This is NOT a bank/UPI transfer. No funds have been sent.',false);form.reset();window.toggleWithdrawalMethod();await loadMyPayoutHistory();
+  }catch(err){set('Secure payout request service is not ready: '+(err?.message||'unknown error')+'. No funds were moved.');}
+ });
+});
+
+window.loadSkySecurity=async function(){
+ const emailEl=document.getElementById('securityEmailStatus');
+ const sessionEl=document.getElementById('securitySessionStatus');
+ try{
+  const {data,error}=await sky.auth.getSession(); if(error) throw error;
+  const session=data?.session;
+  if(!session){if(emailEl)emailEl.textContent='Sign in required';if(sessionEl)sessionEl.textContent='Signed out';return;}
+  if(emailEl)emailEl.textContent=session.user.email_confirmed_at?'Verified':'Not verified';
+  if(sessionEl)sessionEl.textContent='Active';
+ }catch(e){if(emailEl)emailEl.textContent='Unavailable';if(sessionEl)sessionEl.textContent='Unavailable';}
+};
+window.changeSkyPassword=async function(ev){
+ ev.preventDefault();
+ const out=document.getElementById('passwordChangeFeedback');
+ try{
+  const user=await currentUser(); if(!user) throw new Error('Please sign in first.');
+  const a=document.getElementById('newSkyPassword').value;
+  const b=document.getElementById('confirmSkyPassword').value;
+  if(a.length<10) throw new Error('Use at least 10 characters.');
+  if(a!==b) throw new Error('The passwords do not match.');
+  const {error}=await sky.auth.updateUser({password:a}); if(error) throw error;
+  document.getElementById('changePasswordForm').reset();
+  msg(out,'Password updated successfully.');
+ }catch(e){msg(out,e.message||'Password could not be updated.',true);}
+};
+window.signOutSkySessions=async function(scope){
+ const out=document.getElementById('sessionActionFeedback');
+ try{
+  const user=await currentUser(); if(!user) throw new Error('No signed-in account.');
+  if(scope==='global'){
+   const ok=window.confirm('Sign out this account from all devices?'); if(!ok)return;
+   const {error}=await sky.auth.signOut({scope:'global'}); if(error)throw error;
+   msg(out,'Signed out from all sessions.');
+  }else{
+   const {error}=await sky.auth.signOut({scope:'local'}); if(error)throw error;
+   msg(out,'Signed out from this device.');
+  }
+  setTimeout(()=>window.showPage('account'),350);
+ }catch(e){msg(out,e.message||'Could not sign out sessions.',true);}
+};
+
+window.loadSkyPortfolio=async function(){
+ const fields=['portfolioValue','portfolioAvailable','portfolioReserved','walletTotalBalance','walletAvailableBalance','walletReservedBalance'];
+ const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+ try{
+  const user=await currentUser(); if(!user) throw new Error('Please sign in to view your portfolio.');
+  const {data,error}=await sky.rpc('get_customer_portfolio');
+  if(error) throw error;
+  const d=data||{};
+  set('portfolioValue',d.total_value_display??'—');set('portfolioAvailable',d.available_value_display??'—');set('portfolioReserved',d.reserved_value_display??'—');
+  set('walletTotalBalance',d.total_value_display??'—');set('walletAvailableBalance',d.available_value_display??'—');set('walletReservedBalance',d.reserved_value_display??'—');
+  const assets=document.getElementById('portfolioAssets');if(assets)assets.textContent=Array.isArray(d.assets)&&d.assets.length?JSON.stringify(d.assets):'No assets recorded.';
+  const hist=document.getElementById('portfolioHistory');if(hist)hist.textContent=Array.isArray(d.recent_activity)&&d.recent_activity.length?JSON.stringify(d.recent_activity):'No recent activity.';
+  const act=document.getElementById('walletActivity');if(act)act.textContent=Array.isArray(d.recent_activity)&&d.recent_activity.length?JSON.stringify(d.recent_activity):'No recent activity.';
+ }catch(e){for(const id of fields)set(id,'Unavailable');for(const id of ['portfolioAssets','portfolioHistory','walletActivity']){const el=document.getElementById(id);if(el)el.textContent=e.message||'Portfolio service is not available.';}}
+};
+
+async function loadAdminWithdrawals(){
+ await requireSkyAdmin();
+ const {data,error}=await sky.rpc('get_admin_withdrawal_requests',{p_limit:100,p_offset:0});
+ if(error) throw new Error('Withdrawal queue API is not deployed yet: '+error.message);
+ const rows=(data||[]).map(w=>`<tr><td>${esc(w.created_at?new Date(w.created_at).toLocaleString():'—')}</td><td>${esc(w.user_id)}</td><td>${esc(w.method||'')}</td><td>${esc(w.network||w.asset||'')}</td><td>${esc(w.amount)}</td><td>${esc(w.destination_masked||'Hidden')}</td><td>${esc(w.status)}</td><td>${['pending','pending_review'].includes(w.status)?`<button class="secondary" onclick="reviewSkyWithdrawal('${esc(w.id)}','approve')">Approve</button><button class="secondary" onclick="reviewSkyWithdrawal('${esc(w.id)}','reject')">Reject</button>`:'—'}</td></tr>`).join('');
+ adminShell('Withdrawal requests',`<div class="warning">Admin approval does not itself broadcast funds. The secure signer and broadcast worker must complete the transfer and save a verified transaction hash.</div><div class="tablewrap section"><table><thead><tr><th>CREATED</th><th>USER</th><th>ASSET</th><th>NETWORK</th><th>AMOUNT</th><th>DESTINATION</th><th>STATUS</th><th>REVIEW</th></tr></thead><tbody>${rows||'<tr><td colspan="8" class="empty">No withdrawal requests.</td></tr>'}</tbody></table></div><p id="adminWithdrawalFeedback" class="sub"></p>`);
+}
+window.reviewSkyWithdrawal=async function(id,decision){
+ const out=document.getElementById('adminWithdrawalFeedback');
+ try{
+  await requireSkyAdmin();
+  let reason=null;
+  if(decision==='reject'){reason=window.prompt('Enter the rejection reason:');if(!reason||reason.trim().length<5)throw new Error('A rejection reason of at least 5 characters is required.');}
+  else if(!window.confirm('Approve this withdrawal for backend processing? This does not itself send funds.'))return;
+  const {error}=await sky.rpc('review_withdrawal_request',{p_withdrawal_id:id,p_decision:decision,p_reason:reason});
+  if(error)throw error;
+  msg(out,'Review decision recorded. Check the transaction processing status separately.');
+  await loadAdminWithdrawals();
+ }catch(e){msg(out,e.message||'Could not review withdrawal.',true);}
+};
+async function loadAdminOperations(kind){
+ await requireSkyAdmin();
+ const map={
+ deposits:['get_admin_deposit_records','Deposit monitoring','Deposit monitoring API is not deployed. No deposit address or blockchain monitoring is connected.'],
+ orders:['get_admin_spot_orders','Order monitoring','Admin spot-order API is not deployed.'],
+ assets:['get_admin_assets','Assets & networks','Asset registry details will load from the admin API after integration.'],
+ fees:['get_admin_fee_limits','Fees & limits','No production fees or limits have been approved or published.'],
+ reports:['get_admin_reports','Reports','Financial reports will be available after verified ledger transactions exist.'],
+ audit:['get_admin_audit_logs','Audit logs','Audit log API is not deployed.']
+ };
+ const [rpc,title,notice]=map[kind];
+ const {data,error}=await sky.rpc(rpc,{p_limit:100,p_offset:0});
+ if(error){adminShell(title,`<div class="warning">${esc(notice)}<br><br>Backend status: ${esc(error.message)}</div>`);return;}
+ const safe=esc(JSON.stringify(data??[],null,2));
+ adminShell(title,`<div class="placeholder">Authenticated administrator data</div><pre class="codebox" style="white-space:pre-wrap;overflow:auto;max-height:520px">${safe}</pre>`);
+}
+</script>
+
+
+window.validateInrDepositAmount=function(){const el=document.getElementById('inrDepositAmount');if(!el)return false;const v=Number(el.value);if(!Number.isFinite(v)||v<1000||v>100000){el.setCustomValidity('Deposit amount must be between ₹1,000 and ₹1,00,000.');return false;}el.setCustomValidity('');return true;};
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='inrDepositAmount')window.validateInrDepositAmount();});
+
+</body></html>

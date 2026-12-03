@@ -1,0 +1,7 @@
+V38 changes
+- Serialized order matching per market with PostgreSQL transaction advisory locks to avoid concurrent takers racing the same book.
+- Excluded self-trading from maker matching.
+- Added authenticated order-book snapshot RPC.
+- Added admin-only spot order listing RPC guarded by is_sky_admin().
+- Added consolidated deployment and outstanding-work documentation.
+- No migrations were run against the user's Supabase project; no real deposits, payouts or live-money trading are enabled.

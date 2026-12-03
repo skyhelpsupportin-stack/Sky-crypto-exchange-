@@ -1,0 +1,20 @@
+SKY CRYPTO EXCHANGE — V33
+
+Frontend changes
+- Withdrawal form now offers Bank Account (INR), UPI (INR), and Crypto wallet methods.
+- Added client-side validation for bank account/IFSC, UPI ID, and crypto network/address.
+- Payout requests call the new create_payout_request RPC contract.
+- Support conversation subscribes to Supabase Realtime INSERT events for the active ticket.
+- Support information no longer says ticket tracking is simply “Coming later”.
+
+Backend package
+- Added supabase/migrations/20261204_v33_support_chat_payout_requests.sql.
+- Migration creates a customer-owned payout request queue and an authenticated RPC to record requests.
+- Migration adds support_ticket_messages to Supabase Realtime publication where available.
+
+Critical limitations
+- A payout request is NOT a bank transfer, UPI transfer, or crypto broadcast.
+- The SQL migration does not reserve balances, perform KYC/AML screening, verify bank ownership, encrypt destination fields at application level, connect a payout provider, or send funds.
+- Do not deploy public INR withdrawals until a regulated/approved payout provider, secure server-side destination tokenization/encryption, ledger reservation, maker-checker approval, reconciliation and end-to-end tests are implemented.
+- Live chat requires the support_ticket_messages table/migration, correct RLS, and Realtime enabled. Admin replies require a correctly configured is_sky_admin() policy.
+- Public market data can still show unavailable if the browser/device cannot reach the upstream provider or the configured market-data edge function. This build does not claim that issue is fixed.

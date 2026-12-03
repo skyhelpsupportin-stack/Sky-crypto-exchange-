@@ -1,0 +1,14 @@
+SKY CRYPTO EXCHANGE — V25 SUPPORT MESSAGING BUILD
+
+- Added customer ticket list and refresh.
+- Added customer ticket conversation view and replies.
+- Added admin ticket conversation view and admin replies.
+- Added SUPPORT_MESSAGING_MIGRATION.sql for message storage and row-level security.
+
+Setup required:
+1. Review and run SUPPORT_MESSAGING_MIGRATION.sql in the correct Supabase project.
+2. Confirm public.is_sky_admin() checks trusted app_metadata role.
+3. Ensure the administrator has trusted app_metadata role sky_admin; do not use user-editable metadata.
+4. Test with separate customer and admin accounts.
+
+This does not enable crypto deposits, withdrawals, custody, fiat payments or real trade execution.

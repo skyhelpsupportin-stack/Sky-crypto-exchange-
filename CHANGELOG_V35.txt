@@ -1,0 +1,9 @@
+SKY CRYPTO EXCHANGE — V35
+
+- Added INR deposit section with UPI and Bank Transfer options.
+- Explicitly marks UPI/Bank deposit as provider-pending and disables initiation to prevent fake payment instructions.
+- Retained crypto deposit address as unavailable until wallet infrastructure and monitoring are deployed.
+- Clarified the app is pre-launch and real trading/funding is not enabled.
+- Preserved V34 payout request and support conversation code.
+
+No SQL executed. No payment provider or trading engine connected.

@@ -1,0 +1,9 @@
+SKY CRYPTO EXCHANGE — V31
+Account recovery and verification UX update
+
+- Removed misleading Preview labels from password reset and email verification actions.
+- Updated recovery copy to describe the real Supabase Auth email flows.
+- Added PASSWORD_RECOVERY event feedback.
+- Existing Supabase resetPasswordForEmail, resend signup confirmation, and Security Center password update flows are retained.
+- No SQL changes or migrations.
+- Google OAuth still requires provider configuration in Supabase.

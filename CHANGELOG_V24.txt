@@ -1,0 +1,15 @@
+SKY CRYPTO EXCHANGE — V24 DEVELOPMENT BUILD
+
+Started website-first implementation from the supplied V23 ZIP.
+
+Changes in this build:
+- Replaced the disabled profile preview with a signed-in profile page.
+- Loads the current user's email and display_name from Supabase profiles.
+- Saves display_name through the existing authenticated Supabase client and profiles RLS.
+- Shows email confirmation state and sign-out action.
+
+Important:
+- This is a development milestone, not a production exchange.
+- KYC, wallet custody, deposit, withdrawal, real order execution, fiat rails and 2FA are not implemented by this change.
+- The existing Supabase profiles table must exist and its authenticated own-row RLS policies must be active.
+- No service_role key or private wallet key is included.

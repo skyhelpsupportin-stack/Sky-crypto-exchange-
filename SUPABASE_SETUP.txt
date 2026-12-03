@@ -1,0 +1,20 @@
+SKY CRYPTO EXCHANGE V22 — SUPABASE CHECKLIST
+
+Project URL: https://bjkypeznhtudsojeqhyoj.supabase.co
+Admin sign-in email: skyhelpsupport.in@gmail.com
+
+Required database objects:
+- public.profiles
+- public.support_tickets
+- public.notification_preferences
+- public.user_notifications
+- public.admin_announcements
+- public.admin_activity_logs
+- public.demo_accounts, public.demo_holdings, public.demo_orders
+- public.is_sky_admin()
+- public.get_sky_admin_stats()
+- public.get_sky_admin_users(integer, integer)
+- public.publish_sky_announcement(uuid)
+
+Do not paste a service_role key into index.html.
+The admin email must be verified and authorized by the database function. The browser email check is only a convenience; RLS is the real security boundary.

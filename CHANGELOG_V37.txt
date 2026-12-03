@@ -1,0 +1,7 @@
+V37 — Spot matching engine preparation
+- Added transactional server-side Limit order matching via place_spot_limit_order.
+- Added price-time priority, partial fills, resting remainder, maker-price execution and cancellation.
+- Added exchange_balances, spot_orders and spot_trades tables with RLS.
+- Connected Trade page Limit submission and order history to Supabase RPC/table.
+- Market and Stop order types remain disabled; no market execution is claimed.
+- Migration is staged only and has not been applied to the user's Supabase project.

@@ -1,0 +1,17 @@
+SKY CRYPTO EXCHANGE — V32
+Unified customer wallet, portfolio and admin operations workspace
+
+Implemented in frontend:
+- Replaced wallet placeholder with honest ledger-backed account overview.
+- Replaced demo portfolio with ledger-backed portfolio view.
+- Added guarded get_customer_portfolio RPC integration; no fabricated balances.
+- Updated trading terminal copy to distinguish public market data from executable order matching.
+- Disabled local demo-order action in the trading interface.
+- Added Admin Withdrawal queue integration using get_admin_withdrawal_requests.
+- Added Admin approve/reject workflow using review_withdrawal_request, with rejection reason.
+- Added admin operation sections for deposits, orders, assets, fees, reports and audit logs using named server RPC contracts.
+- All unavailable server services fail closed and display the missing backend status.
+- No SQL migration executed or added.
+
+Important withdrawal status:
+This version does NOT make real withdrawals live by itself. The withdrawal RPCs, server-side ledger reservation, risk screening, 2FA, signing service, chain RPC/broadcast worker and transaction reconciliation must be implemented and security-tested before funds can move. The admin approve action is only a review decision; it does not sign or broadcast a transaction.
