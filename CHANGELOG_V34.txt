@@ -1,0 +1,13 @@
+SKY CRYPTO EXCHANGE — V34
+
+- Bank and UPI requests now use INR as the request currency; crypto withdrawals select a crypto asset.
+- Added customer payout request history and a secure Edge Function contract that encrypts destination details before database storage (AES-256-GCM).
+- Added admin request-list and review RPCs. Admin sees masked destination details only. Approval records a review decision in a dedicated audit table; it does not send funds.
+- Added a Binance public ticker fallback if CoinGecko is unavailable. Binance fallback does not provide market-cap/supply fields.
+- Existing support ticket conversation uses Supabase Realtime when its table, RLS and publication are configured.
+
+NOT LIVE / IMPORTANT
+- No bank/UPI payout provider is connected. No money can be transferred. Crypto signer/broadcaster, balance reservation, KYC/AML/risk checks, 2FA, ledger settlement and reconciliation are not implemented.
+- Destination encryption requires PAYOUT_DESTINATION_ENCRYPTION_KEY (base64-encoded 32-byte key) configured only as an Edge Function secret. Never put it in browser code.
+- Migration requires review against the existing schema, especially public.is_sky_admin() and public.admin_activity_logs. Do not run until the full database review stage.
+- Live chat remains ticket-based chat, not a 24/7 staffed support guarantee. Admin must be signed in and online to reply.

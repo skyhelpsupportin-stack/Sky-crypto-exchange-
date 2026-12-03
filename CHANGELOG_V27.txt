@@ -1,0 +1,15 @@
+SKY CRYPTO EXCHANGE — V27 ADMIN DASHBOARD FOUNDATION
+
+Added:
+- Supabase migration for admin dashboard statistics.
+- Secure admin-only account listing RPC (bounded to 100 rows per request).
+- Announcements table and admin publishing RPC.
+- Per-user in-app notification records created when an announcement is published.
+- RLS policies for published announcements and owner-only notification access.
+
+Important:
+- Run supabase/ADMIN_DASHBOARD_V1.sql in the existing Supabase project before using Admin Overview, Users and Announcements.
+- The migration does not replace public.is_sky_admin() and does not grant admin access.
+- The configured admin must already pass the existing is_sky_admin() check.
+- It does not create real orders, balances, deposits, withdrawals, custody or exchange execution.
+- Real-money features remain disabled pending compliant providers, security review and legal authorization.

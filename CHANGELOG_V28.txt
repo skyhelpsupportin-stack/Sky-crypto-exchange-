@@ -1,0 +1,17 @@
+SKY CRYPTO EXCHANGE — V28 FRONTEND COMPLETION PASS
+
+This version continues the website-first work. No SQL migration is required for the new frontend layouts.
+
+Updated:
+- Expanded the Admin navigation into Overview, Users, KYC, Support, Deposits, Withdrawals, Orders, Assets & Networks, Fees & Limits, Reports, Audit Logs, Announcements and Settings.
+- Connected existing Supabase-backed Admin screens to their tabs: Overview, Users, KYC, Support and Announcements (their previously documented SQL dependencies still apply).
+- Added structured operational workspaces for Deposits, Withdrawals, Orders, Assets & Networks, Fees & Limits, Reports and Audit Logs.
+- Removed the fictional sample user directory from the Admin page.
+- Corrected Admin tab selection to target the Admin navigation rather than unrelated trading controls.
+- Updated workspace version labels.
+
+Important:
+- This is frontend work only. The new operational workspaces intentionally show empty/not-connected states rather than invented balances, orders, deposits, withdrawals or audit records.
+- No SQL was added or required for these new frontend layouts.
+- Real wallet connectivity, custody, blockchain monitoring, withdrawal signing, order matching, settlement, production 2FA and regulatory authorization are still not implemented.
+- Do not accept funds or publish deposit addresses from this build.
